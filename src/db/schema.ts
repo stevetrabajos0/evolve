@@ -65,7 +65,7 @@ export const identityDeclarations = pgTable("identity_declarations", {
     .references(() => users.id),
   type: declarationTypeEnum("type").notNull(),
   text: text("text").notNull(),
-  minimumVote: integer("minimum_vote").notNull().default(0),
+  minimumVote: text("minimum_vote").notNull().default(""),
   isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   retiredAt: timestamp("retired_at"),

@@ -20,9 +20,13 @@ El ciclo de la app: **aprender principios esenciales → reflexionar → constru
   - INITIAL: `.agents/initial/evolve-app.md` #1
   - Plan: `.agents/archived/plans/fundacion-infraestructura.md`
 
-### Pendiente
-- [ ] Self + Identidad + Motor IA básico (P0)
+### En Progreso
+
+- [ ] 🔄 Self + Identidad + Motor IA básico (P0)
   - INITIAL: `.agents/initial/evolve-app.md` #2
+  - Plan: `.agents/plans/self-identidad-ia.md`
+
+### Pendiente
 - [ ] Escritura + Journal (P0)
   - INITIAL: `.agents/initial/evolve-app.md` #3
 - [ ] Aprendizaje + Principios + Conexiones (P1)
