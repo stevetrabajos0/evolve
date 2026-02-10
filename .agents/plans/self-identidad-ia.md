@@ -28,7 +28,7 @@ El INITIAL define `minimum_vote` como `text` ("cumplir mi rutina mañana/noche")
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 3
+**Current Phase:** Phase 4
 **Total Phases:** 6
 
 ---
@@ -119,32 +119,32 @@ npm run build  # Sin errores
 
 ---
 
-### Phase 3: Votos Diarios + Secciones del Retrato 📋 PENDING
+### Phase 3: Votos Diarios + Secciones del Retrato ✅ DONE
 
 **Meta:** Votación ultra-ligera + secciones read-only del retrato (goals, principles, leaks, context summary).
 
-- [ ] Task 3.1: Crear `src/components/self/vote-toggle.tsx` — Client Component:
+- [x] Task 3.1: Crear `src/components/self/vote-toggle.tsx` — Client Component:
   - Toggle tap/click: votado (check verde) / no-votado (círculo gris)
   - Optimistic update (toggle inmediato, revert on error)
   - Campo de nota opcional (icono "+" que expande a input de 1 línea)
   - Usa fecha local del cliente
-- [ ] Task 3.2: Integrar VoteToggle en declaration-card.tsx
-- [ ] Task 3.3: Crear `src/components/self/context-summary.tsx` — Stats grid:
+- [x] Task 3.2: Integrar VoteToggle en declaration-card.tsx
+- [x] Task 3.3: Crear `src/components/self/context-summary.tsx` — Stats grid:
   - Racha de votos, último ritual, principios totales, journal entries totales
   - Usa Card de shadcn
-- [ ] Task 3.4: Crear `src/components/self/goals-preview.tsx` — Read-only:
+- [x] Task 3.4: Crear `src/components/self/goals-preview.tsx` — Read-only:
   - Lineal: nombre + barra de progreso + fecha meta
   - Exponencial: campo + semillas lanzadas + período
   - Empty state + link a `/objetivos`
-- [ ] Task 3.5: Crear `src/components/self/principles-preview.tsx` — Read-only:
+- [x] Task 3.5: Crear `src/components/self/principles-preview.tsx` — Read-only:
   - Últimos 3-5: título + disciplina + fecha + badge de conexiones
   - Empty state + link a `/aprender`
-- [ ] Task 3.6: Crear `src/components/self/leaks-section.tsx` — Collapsible:
+- [x] Task 3.6: Crear `src/components/self/leaks-section.tsx` — Collapsible:
   - Header: "Fugas activas" + count + chevron
   - Cada fuga: descripción + fricción + efectividad
   - Edición inline + toggle activa/inactiva
   - Botón agregar fuga
-- [ ] Task 3.7: Actualizar `src/app/(main)/page.tsx` — Integrar todas las secciones
+- [x] Task 3.7: Actualizar `src/components/self/self-portrait.tsx` — Integrar todas las secciones
 
 **Validación:**
 ```bash

@@ -4,6 +4,10 @@ import { useState } from "react";
 import { NuclearDeclaration } from "./nuclear-declaration";
 import { DeclarationsList } from "./declarations-list";
 import { AddDeclarationForm } from "./add-declaration-form";
+import { ContextSummary } from "./context-summary";
+import { GoalsPreview } from "./goals-preview";
+import { PrinciplesPreview } from "./principles-preview";
+import { LeaksSection } from "./leaks-section";
 import type { SelfPortraitData } from "@/types";
 
 interface SelfPortraitProps {
@@ -35,14 +39,29 @@ export function SelfPortrait({ data }: SelfPortraitProps) {
         )}
       </section>
 
-      {/* Declarations */}
+      {/* Declarations with vote toggles */}
       <section>
         <DeclarationsList declarations={nonNuclearDeclarations} />
       </section>
 
-      {/* Placeholder sections for Phase 3+ */}
-      <section className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-        Contexto, objetivos, principios y fugas — próximas fases
+      {/* Context Summary */}
+      <section>
+        <ContextSummary context={data.context} />
+      </section>
+
+      {/* Goals Preview */}
+      <section>
+        <GoalsPreview goals={data.goals} />
+      </section>
+
+      {/* Principles Preview */}
+      <section>
+        <PrinciplesPreview principles={data.recentPrinciples} />
+      </section>
+
+      {/* Leaks */}
+      <section>
+        <LeaksSection leaks={data.leaks} />
       </section>
     </div>
   );

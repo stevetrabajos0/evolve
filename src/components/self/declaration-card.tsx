@@ -22,6 +22,7 @@ import {
   updateDeclarationText,
   retireDeclaration,
 } from "@/lib/actions/declarations";
+import { VoteToggle } from "./vote-toggle";
 import type { DeclarationWithVote } from "@/types";
 
 interface DeclarationCardProps {
@@ -83,8 +84,11 @@ export function DeclarationCard({ declaration }: DeclarationCardProps) {
   return (
     <>
       <div className="flex items-center gap-3 rounded-lg border p-4 transition-colors hover:bg-muted/30">
-        {/* Vote placeholder (Phase 3) */}
-        <div className="h-6 w-6 shrink-0 rounded-full border-2 border-muted-foreground/20" />
+        {/* Vote toggle */}
+        <VoteToggle
+          declarationId={declaration.id}
+          todayVote={declaration.todayVote}
+        />
 
         {/* Content */}
         <div className="min-w-0 flex-1">
