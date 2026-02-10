@@ -23,7 +23,7 @@ Las bases ya existen: tabla `journalEntries` en el schema, motor IA con self.md 
 ## Progress Tracking
 
 **Status:** IN PROGRESS
-**Current Phase:** Phase 3
+**Current Phase:** Phase 4
 **Total Phases:** 4
 
 ---
@@ -175,21 +175,21 @@ npm run lint
 
 ---
 
-### Phase 3: IA Post-Entry Insights — PENDING
+### Phase 3: IA Post-Entry Insights — ✅ DONE
 
 **Goal:** Despues de guardar, la IA ofrece reflexion opt-in. Insights estructurados. Sugerencia de tipo.
 
-#### Task 3.1: Prompts de escritura — `src/lib/ai/prompts/writing.ts` (crear)
+#### Task 3.1: Prompts de escritura — `src/lib/ai/prompts/writing.ts` (crear) ✅
 - Patron: seguir `src/lib/ai/prompts/self.ts`
 - `WRITING_SYSTEM_PROMPT`: rol testigo, reglas (espanol, 2-3 insights, formato JSON, no juzgar)
 - `buildPostEntryPrompt(selfContext, entryContent)`: construye prompt con self.md + texto de la entrada
 - Formato de respuesta JSON: `{ insights: [...], suggestedType, suggestedTypeReason }`
 
-#### Task 3.2: Server actions extras — `src/lib/actions/entries.ts` (modificar)
+#### Task 3.2: Server actions extras — `src/lib/actions/entries.ts` (modificar) ✅
 - `updateEntryType(id, type)` — acepta sugerencia de tipo
 - `updateEntryInsights(id, insights)` — persiste insights en jsonb
 
-#### Task 3.3: API route post-entry — `src/app/api/ai/post-entry/route.ts` (crear)
+#### Task 3.3: API route post-entry — `src/app/api/ai/post-entry/route.ts` (crear) ✅
 - Patron: seguir `src/app/api/ai/self-insight/route.ts`
 - Auth check, get Claude client
 - Recibe `{ entryContent }` (texto plano, sin HTML)
@@ -198,7 +198,7 @@ npm run lint
 - Parsea JSON de respuesta, fallback a insights vacios si falla
 - Retorna JSON: `{ insights, suggestedType, suggestedTypeReason }`
 
-#### Task 3.4: AI insights panel — `src/components/journal/ai-insights-panel.tsx` (crear)
+#### Task 3.4: AI insights panel — `src/components/journal/ai-insights-panel.tsx` (crear) ✅
 - `"use client"` component
 - Props: `entryId`, `entryContent` (plain text), `existingInsights`
 - Si `existingInsights` existe → renderiza directamente (read-only)
@@ -210,7 +210,7 @@ npm run lint
 - Aceptar tipo → `updateEntryType` server action
 - Guardar insights → `updateEntryInsights` server action (auto, al recibir respuesta)
 
-#### Task 3.5: Integrar panel en detalle
+#### Task 3.5: Integrar panel en detalle ✅
 - En `entry-detail.tsx`: agregar `AiInsightsPanel` debajo del contenido
 - Pasar `entryId`, `stripHtml(content)`, `aiInsights`
 

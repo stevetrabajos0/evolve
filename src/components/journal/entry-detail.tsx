@@ -14,8 +14,10 @@ import {
 } from "@/components/ui/dialog";
 import { JournalEditor } from "@/components/editor/journal-editor";
 import { EntryTypeBadge } from "./entry-type-badge";
+import { AiInsightsPanel } from "./ai-insights-panel";
 import { updateEntry, deleteEntry } from "@/lib/actions/entries";
-import type { JournalEntry } from "@/types";
+import { stripHtml } from "@/lib/utils";
+import type { JournalEntry, JournalAiInsights } from "@/types";
 
 interface EntryDetailProps {
   entry: JournalEntry;
@@ -126,6 +128,17 @@ export function EntryDetail({ entry }: EntryDetailProps) {
             autoFocus={isEditing}
           />
         </div>
+
+        {/* AI Insights */}
+        {!isEditing && (
+          <AiInsightsPanel
+            entryId={entry.id}
+            entryContent={stripHtml(entry.content)}
+            existingInsights={
+              (entry.aiInsights as JournalAiInsights | null) ?? null
+            }
+          />
+        )}
       </div>
 
       {/* Delete dialog */}

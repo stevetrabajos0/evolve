@@ -1,10 +1,11 @@
 "use server";
 
 import { db } from "@/db";
-import { journalEntries } from "@/db/schema";
+import { journalEntries, entryTypeEnum } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import type { JournalAiInsights } from "@/types";
 
 async function getAuthUserId(): Promise<string> {
   const supabase = await createClient();
@@ -72,4 +73,59 @@ export async function deleteEntry(id: string) {
   await db.delete(journalEntries).where(eq(journalEntries.id, id));
 
   revalidatePath("/escribir");
+}
+
+const validEntryTypes = entryTypeEnum.enumValues;
+
+export async function updateEntryType(
+  id: string,
+  type: (typeof validEntryTypes)[number]
+) {
+  const userId = await getAuthUserId();
+
+  if (!validEntryTypes.includes(type)) {
+    throw new Error("Invalid entry type");
+  }
+
+  const [entry] = await db
+    .select()
+    .from(journalEntries)
+    .where(
+      and(eq(journalEntries.id, id), eq(journalEntries.userId, userId))
+    )
+    .limit(1);
+
+  if (!entry) throw new Error("Entry not found");
+
+  await db
+    .update(journalEntries)
+    .set({ type, updatedAt: new Date() })
+    .where(eq(journalEntries.id, id));
+
+  revalidatePath(`/escribir/${id}`);
+  revalidatePath("/escribir");
+}
+
+export async function updateEntryInsights(
+  id: string,
+  insights: JournalAiInsights
+) {
+  const userId = await getAuthUserId();
+
+  const [entry] = await db
+    .select()
+    .from(journalEntries)
+    .where(
+      and(eq(journalEntries.id, id), eq(journalEntries.userId, userId))
+    )
+    .limit(1);
+
+  if (!entry) throw new Error("Entry not found");
+
+  await db
+    .update(journalEntries)
+    .set({ aiInsights: insights, updatedAt: new Date() })
+    .where(eq(journalEntries.id, id));
+
+  revalidatePath(`/escribir/${id}`);
 }
