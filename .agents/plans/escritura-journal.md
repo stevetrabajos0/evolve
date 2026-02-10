@@ -23,7 +23,7 @@ Las bases ya existen: tabla `journalEntries` en el schema, motor IA con self.md 
 ## Progress Tracking
 
 **Status:** IN PROGRESS
-**Current Phase:** Phase 2
+**Current Phase:** Phase 3
 **Total Phases:** 4
 
 ---
@@ -107,11 +107,11 @@ npm run lint   # sin errores
 
 ---
 
-### Phase 2: Detalle de Entrada + Edicion + Polish del Feed — PENDING
+### Phase 2: Detalle de Entrada + Edicion + Polish del Feed — ✅ DONE
 
 **Goal:** Ver entrada individual con formato completo. Editar y eliminar. Feed pulido con badges y skeletons.
 
-#### Task 2.1: Types adicionales — `src/types/index.ts` (modificar)
+#### Task 2.1: Types adicionales — `src/types/index.ts` (modificar) ✅
 - Agregar `JournalAiInsights`, `JournalInsight`, `JournalInsightType` (para Phase 3 pero definir ahora)
 
 ```typescript
@@ -124,17 +124,17 @@ export type JournalAiInsights = {
 };
 ```
 
-#### Task 2.2: Entry type badge — `src/components/journal/entry-type-badge.tsx` (crear)
+#### Task 2.2: Entry type badge — `src/components/journal/entry-type-badge.tsx` (crear) ✅
 - Colores semanticos por tipo:
   - reflection: violet, idea: amber, vent: red, essay: blue, question: green
 - Usa Badge de shadcn con clases de color
 - Texto en espanol: Reflexion, Idea, Desahogo, Ensayo, Pregunta
 
-#### Task 2.3: Entry detail page — `src/app/(main)/escribir/[id]/page.tsx` (crear)
+#### Task 2.3: Entry detail page — `src/app/(main)/escribir/[id]/page.tsx` (crear) ✅
 - Server component: fetch entry con `getJournalEntry`, `notFound()` si no existe
 - Pasa a `EntryDetail` client component
 
-#### Task 2.4: Entry detail component — `src/components/journal/entry-detail.tsx` (crear)
+#### Task 2.4: Entry detail component — `src/components/journal/entry-detail.tsx` (crear) ✅
 - Render entry con JournalEditor `editable={false}` (read-only, preserva formato)
 - Fecha, type badge si tiene
 - Boton "Editar": toggle a modo edicion (editable=true, muestra save/cancel)
@@ -143,22 +143,22 @@ export type JournalAiInsights = {
 - Eliminar: llama `deleteEntry`, redirige a `/escribir`
 - Link "Volver" a `/escribir`
 
-#### Task 2.5: Entries feed component — `src/components/journal/entries-feed.tsx` (crear)
+#### Task 2.5: Entries feed component — `src/components/journal/entries-feed.tsx` (crear) ✅
 - Recibe `entries: JournalEntry[]`
 - Mapea a EntryCards
 - Header con conteo ("N entradas")
 
-#### Task 2.6: Enriquecer entry-card
+#### Task 2.6: Enriquecer entry-card ✅
 - Agregar type badge
 - Icono de ancla si `isAnchor`
 - Fecha con formato relativo completo
 
-#### Task 2.7: Skeleton components — `src/components/journal/journal-skeleton.tsx` (crear)
+#### Task 2.7: Skeleton components — `src/components/journal/journal-skeleton.tsx` (crear) ✅
 - Skeleton para feed (3-4 cards placeholder)
 - Skeleton para detalle
 - Patron: seguir `SelfSkeleton`
 
-#### Task 2.8: Wire Suspense en paginas
+#### Task 2.8: Wire Suspense en paginas ✅
 - Escribir page: Suspense con JournalSkeleton
 - Detail page: Suspense con skeleton de detalle
 

@@ -40,6 +40,16 @@ export type NewLeak = InferInsertModel<typeof leaks>;
 export type Ritual = InferSelectModel<typeof rituals>;
 export type NewRitual = InferInsertModel<typeof rituals>;
 
+// ── Journal AI Types ──
+
+export type JournalInsightType = "pattern" | "connection" | "question";
+export type JournalInsight = { type: JournalInsightType; content: string };
+export type JournalAiInsights = {
+  insights: JournalInsight[];
+  suggestedType: JournalEntry["type"] | null;
+  suggestedTypeReason: string | null;
+};
+
 // ── Derived Types ──
 
 export type DeclarationWithVote = Declaration & {

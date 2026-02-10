@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getJournalEntries } from "@/lib/data/journal";
-import { EntryCard } from "@/components/journal/entry-card";
+import { EntriesFeed } from "@/components/journal/entries-feed";
+import { FeedSkeleton } from "@/components/journal/journal-skeleton";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Skeleton } from "@/components/ui/skeleton";
 
 export default function EscribirPage() {
   return (
@@ -27,13 +27,13 @@ export default function EscribirPage() {
       </div>
       <Separator className="my-6" />
       <Suspense fallback={<FeedSkeleton />}>
-        <EntriesFeed />
+        <EntriesFeedContent />
       </Suspense>
     </div>
   );
 }
 
-async function EntriesFeed() {
+async function EntriesFeedContent() {
   const supabase = await createClient();
   const {
     data: { user },
@@ -59,25 +59,5 @@ async function EntriesFeed() {
     );
   }
 
-  return (
-    <div className="space-y-3">
-      {entries.map((entry) => (
-        <EntryCard key={entry.id} entry={entry} />
-      ))}
-    </div>
-  );
-}
-
-function FeedSkeleton() {
-  return (
-    <div className="space-y-3">
-      {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="rounded-lg border p-4">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="mt-2 h-4 w-3/4" />
-          <Skeleton className="mt-3 h-3 w-16" />
-        </div>
-      ))}
-    </div>
-  );
+  return <EntriesFeed entries={entries} />;
 }

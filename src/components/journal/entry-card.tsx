@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 import { stripHtml, truncate } from "@/lib/utils";
+import { EntryTypeBadge } from "./entry-type-badge";
 import type { JournalEntry } from "@/types";
 
 interface EntryCardProps {
@@ -16,6 +18,7 @@ function formatRelativeDate(date: Date): string {
 
   if (diffDays === 0) return "Hoy";
   if (diffDays === 1) return "Ayer";
+  if (diffDays < 7) return `Hace ${diffDays} días`;
   return date.toLocaleDateString("es-ES", {
     day: "numeric",
     month: "short",
@@ -32,9 +35,15 @@ export function EntryCard({ entry }: EntryCardProps) {
       className="block rounded-lg border p-4 transition-colors hover:bg-muted/30"
     >
       <p className="text-sm leading-relaxed">{preview}</p>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {formatRelativeDate(new Date(entry.createdAt))}
-      </p>
+      <div className="mt-2 flex items-center gap-2">
+        <span className="text-xs text-muted-foreground">
+          {formatRelativeDate(new Date(entry.createdAt))}
+        </span>
+        <EntryTypeBadge type={entry.type} />
+        {entry.isAnchor && (
+          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+        )}
+      </div>
     </Link>
   );
 }
