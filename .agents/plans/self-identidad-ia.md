@@ -28,7 +28,7 @@ El INITIAL define `minimum_vote` como `text` ("cumplir mi rutina mañana/noche")
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 5
+**Current Phase:** Phase 6
 **Total Phases:** 6
 
 ---
@@ -192,28 +192,28 @@ npm run build  # Todo compila
 
 ---
 
-### Phase 5: API Route + AI Insight en Self Page 📋 PENDING
+### Phase 5: API Route + AI Insight en Self Page ✅ DONE
 
 **Meta:** Endpoint de IA + componente de insight integrado en Self page (carga async, no bloquea render).
 
-- [ ] Task 5.1: Crear `src/app/api/ai/self-insight/route.ts` — POST endpoint:
+- [x] Task 5.1: Crear `src/app/api/ai/self-insight/route.ts` — POST endpoint:
   - Auth check con Supabase server client
   - Llama `generateSelfInsight(userId)`
   - Retorna `{ insight: string | null }`
-- [ ] Task 5.2: Crear `src/components/self/ai-insight.tsx` — Client Component:
+- [x] Task 5.2: Crear `src/components/self/ai-insight.tsx` — Client Component:
   - Fetch async al montar (no bloquea page render)
   - Skeleton mientras carga
   - Card distintiva (borde/fondo diferente) con insight
   - Botón refresh para regenerar
   - Si insight=null o error: no muestra nada
   - Icono sparkles para indicar contenido IA
-- [ ] Task 5.3: Crear `src/app/api/ai/chat/route.ts` — Streaming endpoint (skeleton para futuro):
+- [x] Task 5.3: Crear `src/app/api/ai/chat/route.ts` — Streaming endpoint (skeleton para futuro):
   - Auth check
   - Acepta `{ messages, role }` en body
   - Ensambla self.md context
   - Stream response de Claude con ReadableStream
   - Infraestructura para #3 (post-entry) y #5 (rituales)
-- [ ] Task 5.4: Integrar AiInsight en `src/app/(main)/page.tsx` — entre context summary y leaks
+- [x] Task 5.4: Integrar AiInsight en `src/components/self/self-portrait.tsx` — entre context summary y goals (leaks al final)
 
 **Validación:**
 ```bash

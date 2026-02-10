@@ -5,6 +5,7 @@ import { NuclearDeclaration } from "./nuclear-declaration";
 import { DeclarationsList } from "./declarations-list";
 import { AddDeclarationForm } from "./add-declaration-form";
 import { ContextSummary } from "./context-summary";
+import { AiInsight } from "./ai-insight";
 import { GoalsPreview } from "./goals-preview";
 import { PrinciplesPreview } from "./principles-preview";
 import { LeaksSection } from "./leaks-section";
@@ -47,6 +48,11 @@ export function SelfPortrait({ data }: SelfPortraitProps) {
       {/* Context Summary */}
       <section>
         <ContextSummary context={data.context} />
+      </section>
+
+      {/* AI Insight */}
+      <section>
+        <AiInsight />
       </section>
 
       {/* Goals Preview */}
