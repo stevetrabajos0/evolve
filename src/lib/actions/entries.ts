@@ -106,6 +106,28 @@ export async function updateEntryType(
   revalidatePath("/escribir");
 }
 
+export async function toggleAnchor(id: string) {
+  const userId = await getAuthUserId();
+
+  const [entry] = await db
+    .select()
+    .from(journalEntries)
+    .where(
+      and(eq(journalEntries.id, id), eq(journalEntries.userId, userId))
+    )
+    .limit(1);
+
+  if (!entry) throw new Error("Entry not found");
+
+  await db
+    .update(journalEntries)
+    .set({ isAnchor: !entry.isAnchor, updatedAt: new Date() })
+    .where(eq(journalEntries.id, id));
+
+  revalidatePath(`/escribir/${id}`);
+  revalidatePath("/escribir");
+}
+
 export async function updateEntryInsights(
   id: string,
   insights: JournalAiInsights

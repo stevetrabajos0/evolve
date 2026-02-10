@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Pencil, Trash2, X, Check } from "lucide-react";
+import { ArrowLeft, Pencil, Trash2, X, Check, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,7 +15,7 @@ import {
 import { JournalEditor } from "@/components/editor/journal-editor";
 import { EntryTypeBadge } from "./entry-type-badge";
 import { AiInsightsPanel } from "./ai-insights-panel";
-import { updateEntry, deleteEntry } from "@/lib/actions/entries";
+import { updateEntry, deleteEntry, toggleAnchor } from "@/lib/actions/entries";
 import { stripHtml } from "@/lib/utils";
 import type { JournalEntry, JournalAiInsights } from "@/types";
 
@@ -38,6 +38,7 @@ export function EntryDetail({ entry }: EntryDetailProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editContent, setEditContent] = useState(entry.content);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [isAnchored, setIsAnchored] = useState(entry.isAnchor);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
@@ -56,6 +57,13 @@ export function EntryDetail({ entry }: EntryDetailProps) {
     startTransition(async () => {
       await deleteEntry(entry.id);
       router.push("/escribir");
+    });
+  }
+
+  function handleToggleAnchor() {
+    startTransition(async () => {
+      await toggleAnchor(entry.id);
+      setIsAnchored((prev) => !prev);
     });
   }
 
@@ -94,6 +102,17 @@ export function EntryDetail({ entry }: EntryDetailProps) {
               </>
             ) : (
               <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleToggleAnchor}
+                  disabled={isPending}
+                  title={isAnchored ? "Quitar ancla" : "Marcar como ancla"}
+                >
+                  <Star
+                    className={`h-4 w-4 ${isAnchored ? "fill-amber-400 text-amber-400" : ""}`}
+                  />
+                </Button>
                 <Button variant="ghost" size="sm" onClick={startEditing}>
                   <Pencil className="mr-2 h-4 w-4" />
                   Editar

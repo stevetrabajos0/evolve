@@ -22,8 +22,8 @@ Las bases ya existen: tabla `journalEntries` en el schema, motor IA con self.md 
 
 ## Progress Tracking
 
-**Status:** IN PROGRESS
-**Current Phase:** Phase 4
+**Status:** COMPLETED
+**Current Phase:** All phases done
 **Total Phases:** 4
 
 ---
@@ -229,11 +229,11 @@ npm run lint
 
 ---
 
-### Phase 4: Busqueda, Filtros y Anclas — PENDING
+### Phase 4: Busqueda, Filtros y Anclas — ✅ DONE
 
 **Goal:** Navegar 200+ entries con busqueda de texto, filtros por tipo/fecha, y sistema de anclas.
 
-#### Task 4.1: Queries con filtros — `src/lib/data/journal.ts` (modificar)
+#### Task 4.1: Queries con filtros — `src/lib/data/journal.ts` (modificar) ✅
 - Agregar tipo `JournalFilters` a types o inline:
   `{ search?, type?, dateFrom?, dateTo?, anchorsOnly? }`
 - `getFilteredJournalEntries(userId, filters, limit, offset)` — query dinamica
@@ -242,7 +242,7 @@ npm run lint
 - Dates: `gte`/`lte` sobre createdAt
 - Anchors: `eq(isAnchor, true)`
 
-#### Task 4.2: Filtros UI — `src/components/journal/entry-filters.tsx` (crear)
+#### Task 4.2: Filtros UI — `src/components/journal/entry-filters.tsx` (crear) ✅
 - `"use client"` component
 - Search input con debounce ~300ms
 - Dropdown tipo (Todos, Reflexion, Idea, Desahogo, Ensayo, Pregunta)
@@ -250,19 +250,19 @@ npm run lint
 - Usa `useSearchParams` + `useRouter` para URL params (filtros persistentes, compartibles)
 - Actualiza URL → server component re-fetches
 
-#### Task 4.3: Pagina feed con searchParams — `src/app/(main)/escribir/page.tsx` (modificar)
+#### Task 4.3: Pagina feed con searchParams — `src/app/(main)/escribir/page.tsx` (modificar) ✅
 - Leer `searchParams` en server component
 - Pasar a `getFilteredJournalEntries()`
 - Renderizar filtros + feed filtrado
 
-#### Task 4.4: Anchor toggle — `src/lib/actions/entries.ts` (modificar)
+#### Task 4.4: Anchor toggle — `src/lib/actions/entries.ts` (modificar) ✅
 - `toggleAnchor(id)` — server action, toggle isAnchor
 
-#### Task 4.5: Anchor UI
+#### Task 4.5: Anchor UI ✅
 - En `entry-detail.tsx`: boton Star para toggle anchor, `useTransition()` + `toggleAnchor`
 - En `entry-card.tsx`: icono Star si `isAnchor`
 
-#### Task 4.6: Paginacion
+#### Task 4.6: Paginacion ✅
 - Boton "Cargar mas" al final del feed
 - Usa `offset` search param
 - Load more agrega entries al feed existente

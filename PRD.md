@@ -24,9 +24,11 @@ El ciclo de la app: **aprender principios esenciales → reflexionar → constru
   - INITIAL: `.agents/initial/evolve-app.md` #2
   - Plan: `.agents/archived/plans/self-identidad-ia.md`
 
-### Pendiente
-- [ ] Escritura + Journal (P0)
+- [x] ✅ Escritura + Journal (P0) — 2026-02-10
   - INITIAL: `.agents/initial/evolve-app.md` #3
+  - Plan: `.agents/archived/plans/escritura-journal.md`
+
+### Pendiente
 - [ ] Aprendizaje + Principios + Conexiones (P1)
   - INITIAL: `.agents/initial/evolve-app.md` #4
 - [ ] Objetivos + Rituales + Insights (P1)

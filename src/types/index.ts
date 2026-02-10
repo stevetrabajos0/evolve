@@ -50,6 +50,16 @@ export type JournalAiInsights = {
   suggestedTypeReason: string | null;
 };
 
+// ── Journal Filters ──
+
+export type JournalFilters = {
+  search?: string;
+  type?: JournalEntry["type"];
+  dateFrom?: string;
+  dateTo?: string;
+  anchorsOnly?: boolean;
+};
+
 // ── Derived Types ──
 
 export type DeclarationWithVote = Declaration & {
