@@ -15,7 +15,7 @@ Este plan crea toda la infraestructura: proyecto Next.js 15, schema de base de d
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 3
+**Current Phase:** Phase 4
 **Total Phases:** 4
 
 ---
@@ -178,13 +178,13 @@ Además: ejecutar `rls-policies.sql` en Supabase SQL Editor y verificar que RLS 
 
 ---
 
-## Phase 3: Autenticación 📋 PENDING
+## Phase 3: Autenticación ✅ DONE
 
 Configurar Supabase Auth con `@supabase/ssr` para Next.js App Router.
 
 ### Tasks
 
-- [ ] **3.1** Crear `src/lib/supabase/client.ts` — cliente browser
+- [x] **3.1** Crear `src/lib/supabase/client.ts` — cliente browser
   ```typescript
   import { createBrowserClient } from "@supabase/ssr";
 
@@ -196,22 +196,22 @@ Configurar Supabase Auth con `@supabase/ssr` para Next.js App Router.
   }
   ```
 
-- [ ] **3.2** Crear `src/lib/supabase/server.ts` — cliente server (Server Components, Route Handlers)
+- [x] **3.2** Crear `src/lib/supabase/server.ts` — cliente server (Server Components, Route Handlers)
   Usa `createServerClient` de `@supabase/ssr` con cookies de Next.js.
   > IMPORTANTE: usar `getUser()` para verificar auth, NO `getSession()` (puede ser spoofed).
 
-- [ ] **3.3** Crear `src/lib/supabase/middleware.ts` — utilidad para middleware
+- [x] **3.3** Crear `src/lib/supabase/middleware.ts` — utilidad para middleware
   - Refresca sesión en cada request
   - Lee/escribe cookies
   - Lógica de protección de rutas:
     - Si no auth y ruta es `/(main)/*` → redirect a `/login`
     - Si auth y ruta es `/(auth)/*` → redirect a `/`
 
-- [ ] **3.4** Crear `src/middleware.ts` (root) — Next.js middleware
+- [x] **3.4** Crear `src/middleware.ts` (root) — Next.js middleware
   - Importa la utilidad de 3.3
   - Matcher: excluir `_next/static`, `_next/image`, `favicon.ico`, archivos estáticos
 
-- [ ] **3.5** Crear `src/app/(auth)/login/page.tsx` — página de login
+- [x] **3.5** Crear `src/app/(auth)/login/page.tsx` — página de login
   - Client component con formulario: email + password
   - Llama a `supabase.auth.signInWithPassword()`
   - Redirect a `/` on success
@@ -219,17 +219,17 @@ Configurar Supabase Auth con `@supabase/ssr` para Next.js App Router.
   - Link a `/signup`
   - Diseño limpio con shadcn Card + Input + Button
 
-- [ ] **3.6** Crear `src/app/(auth)/signup/page.tsx` — página de signup
+- [x] **3.6** Crear `src/app/(auth)/signup/page.tsx` — página de signup
   - Client component: email + password + name
   - Llama a `supabase.auth.signUp()` con metadata `{ name }`
   - Mensaje de confirmación de email (o redirect si email confirm está deshabilitado)
   - Link a `/login`
 
-- [ ] **3.7** Crear `src/app/(auth)/layout.tsx` — layout auth
+- [x] **3.7** Crear `src/app/(auth)/layout.tsx` — layout auth
   - Centrado, minimal, sin nav
   - Logo/nombre "Evolve" arriba
 
-- [ ] **3.8** Crear `src/app/auth/callback/route.ts` — callback para confirmar email
+- [x] **3.8** Crear `src/app/auth/callback/route.ts` — callback para confirmar email
   - Exchange code por session
   - Redirect a `/`
 
