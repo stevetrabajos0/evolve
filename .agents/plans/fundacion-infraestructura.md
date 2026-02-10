@@ -15,7 +15,7 @@ Este plan crea toda la infraestructura: proyecto Next.js 15, schema de base de d
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 2
+**Current Phase:** Phase 3
 **Total Phases:** 4
 
 ---
@@ -99,13 +99,13 @@ npm run build # Debe compilar exitosamente
 
 ---
 
-## Phase 2: Database Schema + RLS 📋 PENDING
+## Phase 2: Database Schema + RLS ✅ DONE
 
 Definir el schema completo de Drizzle (9 tablas, 6 enums) y configurar Row-Level Security.
 
 ### Tasks
 
-- [ ] **2.1** Crear `src/db/schema.ts` con el schema completo de Drizzle
+- [x] **2.1** Crear `src/db/schema.ts` con el schema completo de Drizzle
 
   **Enums:**
   - `declaration_type`: nuclear, character, behavior
@@ -128,7 +128,7 @@ Definir el schema completo de Drizzle (9 tablas, 6 enums) y configurar Row-Level
 
   > Todas las tablas usan uuid como PK con `gen_random_uuid()`. Timestamps con `defaultNow()`.
 
-- [ ] **2.2** Crear `src/db/index.ts` — conexión a DB con drizzle + postgres
+- [x] **2.2** Crear `src/db/index.ts` — conexión a DB con drizzle + postgres
   ```typescript
   import { drizzle } from "drizzle-orm/postgres-js";
   import postgres from "postgres";
@@ -139,18 +139,18 @@ Definir el schema completo de Drizzle (9 tablas, 6 enums) y configurar Row-Level
   export const db = drizzle(client, { schema });
   ```
 
-- [ ] **2.3** Push schema a Supabase
+- [x] **2.3** Push schema a Supabase
   ```bash
   npx drizzle-kit push
   ```
 
-- [ ] **2.4** Crear `src/db/rls-policies.sql` con políticas RLS
+- [x] **2.4** Crear `src/db/rls-policies.sql` con políticas RLS
   - Habilitar RLS en todas las tablas
   - Política base: `user_id = auth.uid()` para SELECT, INSERT, UPDATE, DELETE
   - La tabla `users` usa `id = auth.uid()`
   - Documentar que se debe ejecutar manualmente en Supabase SQL Editor
 
-- [ ] **2.5** Crear trigger para sincronizar `auth.users` → `public.users`
+- [x] **2.5** Crear trigger para sincronizar `auth.users` → `public.users`
   En el mismo archivo SQL:
   ```sql
   -- Trigger: cuando se crea un usuario en auth, insertar en public.users
