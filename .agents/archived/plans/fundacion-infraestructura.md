@@ -14,8 +14,8 @@ Este plan crea toda la infraestructura: proyecto Next.js 15, schema de base de d
 
 ## Progress Tracking
 
-**Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 4
+**Status:** ✅ COMPLETED (2026-02-10)
+**Current Phase:** All Done
 **Total Phases:** 4
 
 ---
@@ -245,13 +245,13 @@ npm run dev
 
 ---
 
-## Phase 4: App Shell + Navegación 📋 PENDING
+## Phase 4: App Shell + Navegación ✅ DONE
 
 Crear el layout principal con navegación de 4 espacios y páginas placeholder.
 
 ### Tasks
 
-- [ ] **4.1** Crear `src/components/layout/bottom-nav.tsx` — navegación inferior
+- [x] **4.1** Crear `src/components/layout/bottom-nav.tsx` — navegación inferior
   - Client component (necesita usePathname)
   - 4 items: Self (home), Escribir (pen), Aprender (book), Objetivos (target)
   - Rutas: `/`, `/escribir`, `/aprender`, `/objetivos`
@@ -259,30 +259,30 @@ Crear el layout principal con navegación de 4 espacios y páginas placeholder.
   - Iconos de Lucide React (ya incluido con shadcn)
   - Fijo al bottom en mobile, sidebar en desktop (responsive)
 
-- [ ] **4.2** Crear `src/components/layout/header.tsx` — header
+- [x] **4.2** Crear `src/components/layout/header.tsx` — header
   - Nombre "Evolve" a la izquierda
   - Avatar/botón de usuario a la derecha
   - Botón de logout en dropdown
 
-- [ ] **4.3** Crear `src/app/(main)/layout.tsx` — layout protegido
+- [x] **4.3** Crear `src/app/(main)/layout.tsx` — layout protegido
   - Server component
   - Verifica auth con `getUser()` (defense-in-depth, middleware ya protege)
   - Renderiza Header + children + BottomNav
   - Pasa user data a los componentes que lo necesiten
 
-- [ ] **4.4** Crear páginas placeholder para los 4 espacios:
+- [x] **4.4** Crear páginas placeholder para los 4 espacios:
   - `src/app/(main)/page.tsx` — Self (home): "Self — Tu retrato vivo"
   - `src/app/(main)/escribir/page.tsx` — "Escribir — Tu espacio sagrado"
   - `src/app/(main)/aprender/page.tsx` — "Aprender — Principios esenciales"
   - `src/app/(main)/objetivos/page.tsx` — "Objetivos — Lo que construyes"
   - Cada uno muestra título + descripción breve + indicación de que está en desarrollo
 
-- [ ] **4.5** Crear `src/app/layout.tsx` — root layout
+- [x] **4.5** Crear `src/app/layout.tsx` — root layout
   - Fuente: Inter (o Geist, la que venga con create-next-app)
   - Metadata: title "Evolve", description
   - ThemeProvider si shadcn lo requiere
 
-- [ ] **4.6** Limpiar archivos default de create-next-app
+- [x] **4.6** Limpiar archivos default de create-next-app
   - Remover contenido default de page.tsx
   - Limpiar globals.css (dejar solo Tailwind directives + shadcn variables)
   - Remover assets innecesarios

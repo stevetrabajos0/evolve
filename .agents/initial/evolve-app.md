@@ -540,7 +540,7 @@ Dos tipos de objetivos porque no todos los objetivos funcionan igual. Los ritual
 
 | # | Implementación | Prioridad | Estado | Comando |
 |---|----------------|-----------|--------|---------|
-| 1 | Fundación + Infraestructura | P0 | 🔄 En progreso | `.agents/plans/fundacion-infraestructura.md` |
+| 1 | Fundación + Infraestructura | P0 | ✅ 2026-02-10 | `.agents/archived/plans/fundacion-infraestructura.md` |
 | 2 | Self + Identidad + Motor IA básico | P0 | ⏳ Pendiente | `/plan "self-identidad-ia"` |
 | 3 | Escritura + Journal | P0 | ⏳ Pendiente | `/plan "escritura-journal"` |
 | 4 | Aprendizaje + Principios + Conexiones | P1 | ⏳ Pendiente | `/plan "aprendizaje-principios-conexiones"` |

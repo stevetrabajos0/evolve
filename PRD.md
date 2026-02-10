@@ -16,12 +16,11 @@ El ciclo de la app: **aprender principios esenciales → reflexionar → constru
 
 ### Completado
 
-(ninguno — proyecto nuevo)
+- [x] ✅ Fundación + Infraestructura (P0) — 2026-02-10
+  - INITIAL: `.agents/initial/evolve-app.md` #1
+  - Plan: `.agents/archived/plans/fundacion-infraestructura.md`
 
 ### Pendiente
-- [x] 🔄 Fundación + Infraestructura (P0) — En Progreso
-  - INITIAL: `.agents/initial/evolve-app.md` #1
-  - Plan: `.agents/plans/fundacion-infraestructura.md`
 - [ ] Self + Identidad + Motor IA básico (P0)
   - INITIAL: `.agents/initial/evolve-app.md` #2
 - [ ] Escritura + Journal (P0)
