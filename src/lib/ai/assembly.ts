@@ -11,6 +11,7 @@ import {
 import { db } from "@/db";
 import { journalEntries } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
+import { stripHtml } from "@/lib/utils";
 
 export function estimateTokens(text: string): number {
   // Rough estimate: ~4 chars per token for Spanish text
@@ -117,8 +118,9 @@ export async function assembleSelfContext(userId: string): Promise<string> {
   if (recentEntries.length > 0) {
     const entryLines: string[] = ["## Escritura reciente"];
     recentEntries.forEach((e) => {
+      const plainText = stripHtml(e.content);
       const truncated =
-        e.content.length > 200 ? e.content.slice(0, 200) + "..." : e.content;
+        plainText.length > 200 ? plainText.slice(0, 200) + "..." : plainText;
       const type = e.type ?? "libre";
       entryLines.push(`- [${type}] ${truncated}`);
     });
