@@ -28,7 +28,7 @@ El INITIAL define `minimum_vote` como `text` ("cumplir mi rutina mañana/noche")
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 2
+**Current Phase:** Phase 3
 **Total Phases:** 6
 
 ---
@@ -74,7 +74,7 @@ npm run lint    # Sin errores
 
 ---
 
-### Phase 2: Self Page Layout + Declaraciones + Edición Inline 📋 PENDING
+### Phase 2: Self Page Layout + Declaraciones + Edición Inline ✅ DONE
 
 **Meta:** Reemplazar stub con el retrato. Nuclear declaration prominente, lista de declaraciones con edición inline.
 
@@ -83,24 +83,24 @@ npm run lint    # Sin errores
 npx shadcn@latest add separator badge skeleton dialog textarea collapsible tooltip
 ```
 
-- [ ] Task 2.1: Instalar shadcn components adicionales
-- [ ] Task 2.2: Crear `src/components/self/empty-state.tsx` — Componente reusable: icono + mensaje + CTA opcional
-- [ ] Task 2.3: Crear `src/components/self/self-skeleton.tsx` — Skeleton del Self page para Suspense
-- [ ] Task 2.4: Crear `src/components/self/nuclear-declaration.tsx` — Client Component:
+- [x] Task 2.1: Instalar shadcn components adicionales
+- [x] Task 2.2: Crear `src/components/self/empty-state.tsx` — Componente reusable: icono + mensaje + CTA opcional
+- [x] Task 2.3: Crear `src/components/self/self-skeleton.tsx` — Skeleton del Self page para Suspense
+- [x] Task 2.4: Crear `src/components/self/nuclear-declaration.tsx` — Client Component:
   - Muestra declaración nuclear prominente (texto grande, centrado)
   - Click-to-edit: click en texto → input, Enter para guardar, Escape para cancelar
   - Empty state con CTA "Define tu declaración nuclear"
   - Llama `updateDeclarationText` / `createDeclaration` server action
-- [ ] Task 2.5: Crear `src/components/self/declaration-card.tsx` — Client Component:
+- [x] Task 2.5: Crear `src/components/self/declaration-card.tsx` — Client Component:
   - Texto editable inline (mismo patrón que nuclear)
   - Badge de tipo (character=azul, behavior=verde)
   - Indicador de racha (número + icono)
   - Menú: editar, retirar
   - Placeholder para vote toggle (Phase 3)
-- [ ] Task 2.6: Crear `src/components/self/declarations-list.tsx` — Lista de declaraciones character + behavior
-- [ ] Task 2.7: Crear `src/components/self/add-declaration-form.tsx` — Formulario inline:
+- [x] Task 2.6: Crear `src/components/self/declarations-list.tsx` — Lista de declaraciones character + behavior
+- [x] Task 2.7: Crear `src/components/self/add-declaration-form.tsx` — Formulario inline:
   - Input de texto + selector de tipo (character/behavior) + campo minimumVote (texto) + Save/Cancel
-- [ ] Task 2.8: Modificar `src/app/(main)/page.tsx` — Server Component:
+- [x] Task 2.8: Modificar `src/app/(main)/page.tsx` — Server Component:
   - Auth: `createClient()` → `getUser()` → userId
   - Fetch: `getSelfPortraitData(userId)`
   - Layout: NuclearDeclaration + DeclarationsList + secciones placeholder para fases siguientes
