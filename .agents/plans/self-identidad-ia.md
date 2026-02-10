@@ -28,7 +28,7 @@ El INITIAL define `minimum_vote` como `text` ("cumplir mi rutina mañana/noche")
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 4
+**Current Phase:** Phase 5
 **Total Phases:** 6
 
 ---
@@ -161,23 +161,23 @@ npm run build
 
 ---
 
-### Phase 4: Motor IA — self.md Assembly + Claude Client 📋 PENDING
+### Phase 4: Motor IA — self.md Assembly + Claude Client ✅ DONE
 
 **Meta:** Motor de ensamblaje del contexto self.md + cliente Claude. Sin UI todavía.
 
-- [ ] Task 4.1: Instalar `@anthropic-ai/sdk` + agregar `ANTHROPIC_API_KEY` a `.env.local`
-- [ ] Task 4.2: Crear `src/lib/ai/client.ts` — Singleton Anthropic client (server-only)
-- [ ] Task 4.3: Crear `src/lib/ai/prompts/types.ts` — Tipos: `AiRole`, `AiInsightRequest`
-- [ ] Task 4.4: Crear `src/lib/ai/prompts/self.ts` — System prompt para rol Espejo/Narrador:
+- [x] Task 4.1: Instalar `@anthropic-ai/sdk` + agregar `ANTHROPIC_API_KEY` a `.env.local`
+- [x] Task 4.2: Crear `src/lib/ai/client.ts` — Singleton Anthropic client (server-only)
+- [x] Task 4.3: Crear `src/lib/ai/prompts/types.ts` — Tipos: `AiRole`, `AiInsightRequest`
+- [x] Task 4.4: Crear `src/lib/ai/prompts/self.ts` — System prompt para rol Espejo/Narrador:
   - Reglas: reflejar con honestidad, confrontar con evidencia, celebrar con autenticidad
   - NUNCA juzgar, NUNCA sermonear
   - Conciso: 2-3 oraciones max
   - Responder en español
-- [ ] Task 4.5: Crear `src/lib/ai/assembly.ts` — `assembleSelfContext(userId): Promise<string>`:
+- [x] Task 4.5: Crear `src/lib/ai/assembly.ts` — `assembleSelfContext(userId): Promise<string>`:
   - Ensambla contexto estructurado del DB: identidad, objetivos, principios, fugas, contexto
   - Token-efficient: solo secciones con datos, límites (5 principios, 3 entries, ~2000 tokens)
   - Helper: `estimateTokens(text)`
-- [ ] Task 4.6: Crear `src/lib/ai/generate.ts` — `generateSelfInsight(userId): Promise<string | null>`:
+- [x] Task 4.6: Crear `src/lib/ai/generate.ts` — `generateSelfInsight(userId): Promise<string | null>`:
   - Ensambla contexto → construye prompt → llama Claude API
   - Modelo: `claude-sonnet-4-5-20250929` (costo-eficiente para insights cortos)
   - Manejo graceful si no hay API key o falla la llamada → retorna null
