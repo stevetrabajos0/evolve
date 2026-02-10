@@ -23,7 +23,7 @@ export function DeclarationsList({ declarations }: DeclarationsListProps) {
     return (
       <EmptyState
         icon={<Shield className="h-8 w-8" />}
-        message="Agrega declaraciones de carácter y conducta para definir quién eres."
+        message="Tu identidad se construye con declaraciones. Empieza por una."
         actionLabel="Agregar declaración"
         onAction={() => setShowForm(true)}
       />

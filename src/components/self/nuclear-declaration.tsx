@@ -55,7 +55,7 @@ export function NuclearDeclaration({
       >
         <Sparkles className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-foreground/60" />
         <span className="text-sm text-muted-foreground transition-colors group-hover:text-foreground/60">
-          Define tu declaración nuclear
+          ¿Quien eres? Definelo en una frase.
         </span>
       </button>
     );

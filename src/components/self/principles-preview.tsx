@@ -17,7 +17,7 @@ export function PrinciplesPreview({ principles }: PrinciplesPreviewProps) {
         </h3>
         <EmptyState
           icon={<BookOpen className="h-8 w-8" />}
-          message="Aún no has aprendido principios. Explora ideas de múltiples disciplinas."
+          message="Los principios son legos. Cuantos mas tengas, mas puedes construir."
         />
         <div className="mt-2 text-center">
           <Link

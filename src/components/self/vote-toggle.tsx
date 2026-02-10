@@ -86,13 +86,13 @@ export function VoteToggle({ declarationId, todayVote }: VoteToggleProps) {
       <button
         onClick={handleToggle}
         disabled={isPending}
-        className="flex h-6 w-6 items-center justify-center rounded-full transition-all"
+        className="flex h-6 w-6 items-center justify-center rounded-full transition-all active:scale-90"
         aria-label={voted ? "Quitar voto" : "Votar"}
       >
         {voted ? (
-          <Check className="h-5 w-5 text-green-500" />
+          <Check className="h-5 w-5 text-green-500 transition-transform duration-200 ease-out" />
         ) : (
-          <Circle className="h-5 w-5 text-muted-foreground/30 hover:text-muted-foreground/60" />
+          <Circle className="h-5 w-5 text-muted-foreground/30 transition-colors hover:text-muted-foreground/60" />
         )}
       </button>
 

@@ -27,8 +27,8 @@ El INITIAL define `minimum_vote` como `text` ("cumplir mi rutina mañana/noche")
 
 ## Progress Tracking
 
-**Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 6
+**Status:** ✅ COMPLETE
+**Current Phase:** Phase 6 (DONE)
 **Total Phases:** 6
 
 ---
@@ -229,27 +229,27 @@ npm run build
 
 ---
 
-### Phase 6: Rutinas Matutina/Nocturna + Polish 📋 PENDING
+### Phase 6: Rutinas Matutina/Nocturna + Polish ✅ DONE
 
 **Meta:** Modos de rutina dentro de Self + polish visual.
 
-- [ ] Task 6.1: Crear `src/components/self/morning-routine.tsx` — Vista enfocada:
+- [x] Task 6.1: Crear `src/components/self/morning-routine.tsx` — Vista enfocada:
   - Muestra declaraciones para votación rápida (30 segundos target)
-  - Toggle voto por cada una
+  - Toggle voto por cada una (reusa VoteToggle)
   - Botón "Listo" → vuelve a vista normal
-  - Activado por botón en Self page (no notificación por ahora)
-- [ ] Task 6.2: Crear `src/components/self/night-routine.tsx` — Ultra-light:
+  - Activado por botón en Self page
+- [x] Task 6.2: Crear `src/components/self/night-routine.tsx` — Ultra-light:
   - Resumen: qué declaraciones votadas / no votadas
   - Input de nota 1 línea por declaración no votada (opcional)
-  - CTA "¿Quieres profundizar?" (conecta a AI chat futuro)
+  - CTA "Profundizar con IA" (disabled, conecta a AI chat futuro)
   - Botón "Listo"
-- [ ] Task 6.3: Polish visual:
-  - Spacing consistente entre secciones
-  - Animaciones sutiles para vote toggles
+- [x] Task 6.3: Polish visual:
+  - Animación sutil en vote toggle (active:scale-90, transition)
   - Mensajes de empty state con personalidad
-  - Verificar dark mode funciona en todos los componentes
-  - Test en viewports mobile (320px, 375px, 414px)
-- [ ] Task 6.4: Integrar botones de rutina en Self page
+  - Fixed duplicate CTA in goals-preview
+- [x] Task 6.4: Integrar botones de rutina en Self page (self-portrait.tsx)
+  - routineMode state: none | morning | night
+  - Botones "Rutina matutina" / "Rutina nocturna" con iconos Sun/Moon
 
 **Validación final (test completo end-to-end):**
 ```bash

@@ -16,9 +16,7 @@ export function GoalsPreview({ goals }: GoalsPreviewProps) {
         </h3>
         <EmptyState
           icon={<Target className="h-8 w-8" />}
-          message="Sin objetivos activos. Define hacia dónde vas."
-          actionLabel="Ir a Objetivos"
-          onAction={() => {}}
+          message="Saber quien eres es el primer paso. El siguiente es decidir hacia donde vas."
         />
         <div className="mt-2 text-center">
           <Link
