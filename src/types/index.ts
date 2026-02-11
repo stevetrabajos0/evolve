@@ -153,6 +153,13 @@ export type MonthlyPeriodData = {
   leaksOverview: { description: string; isActive: boolean }[];
 };
 
+// ── Proactive Insight Types ──
+
+export type ProactiveInsight = {
+  type: "pattern" | "divergence" | "undeveloped" | "emotion";
+  content: string;
+};
+
 // ── Derived Types ──
 
 export type DeclarationWithVote = Declaration & {

@@ -11,7 +11,7 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 5
+**Current Phase:** Phase 6
 **Total Phases:** 6
 
 ---
@@ -132,27 +132,27 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 
 ---
 
-## Phase 5: Proactive Insights 📋 PENDING
+## Phase 5: Proactive Insights ✅ DONE
 
 **Goal:** AI detects patterns in journal entries, surfaces in Self.
 
-- [ ] Task 5.1: Create `src/lib/ai/prompts/insights.ts`
+- [x] Task 5.1: Create `src/lib/ai/prompts/insights.ts`
   - `INSIGHTS_SYSTEM_PROMPT` — "Eres el Detector de Patrones. Analiza journal entries y detecta: temas recurrentes, emociones repetidas, ideas sin desarrollar, divergencia identidad/votos. Solo lo significativo. Maximo 1-2 insights de 1-2 oraciones. Si no hay nada, array vacio."
   - `buildInsightsPrompt(selfContext, recentEntries)` — feeds last 10 entries + self context
-- [ ] Task 5.2: Create `src/app/api/ai/insights/route.ts`
+- [x] Task 5.2: Create `src/app/api/ai/insights/route.ts`
   - POST, auth check, client check
   - Fetch last 10 journal entries
   - Call Claude (non-streaming, JSON response)
   - Return `ProactiveInsight[]`
-- [ ] Task 5.3: Add `ProactiveInsight` type to `src/types/index.ts`
+- [x] Task 5.3: Add `ProactiveInsight` type to `src/types/index.ts`
   - `{ type: "pattern" | "divergence" | "undeveloped" | "emotion"; content: string }`
-- [ ] Task 5.4: Create `src/components/self/proactive-insights.tsx` (client)
+- [x] Task 5.4: Create `src/components/self/proactive-insights.tsx` (client)
   - Fetches `/api/ai/insights` on mount (only if totalEntries > 5)
   - Subtle card with Sparkles icon: "He notado algo..."
   - Expandable to show 1-2 insights
   - "Ignorar" button to dismiss
   - Graceful handling of empty response (don't render)
-- [ ] Task 5.5: Modify `src/components/self/self-portrait.tsx` — add ProactiveInsights below AiInsight section, pass `context.totalEntries`
+- [x] Task 5.5: Modify `src/components/self/self-portrait.tsx` — add ProactiveInsights below AiInsight section, pass `context.totalEntries`
 
 **Validation:** With 5+ entries, verify insights appear in Self. With <5, verify nothing renders. Test empty AI response. Test "Ignorar" dismissal. `npm run build` passes.
 

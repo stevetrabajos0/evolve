@@ -8,6 +8,7 @@ import { DeclarationsList } from "./declarations-list";
 import { AddDeclarationForm } from "./add-declaration-form";
 import { ContextSummary } from "./context-summary";
 import { AiInsight } from "./ai-insight";
+import { ProactiveInsights } from "./proactive-insights";
 import { GoalsPreview } from "./goals-preview";
 import { PrinciplesPreview } from "./principles-preview";
 import { LeaksSection } from "./leaks-section";
@@ -102,6 +103,11 @@ export function SelfPortrait({ data }: SelfPortraitProps) {
       {/* AI Insight */}
       <section>
         <AiInsight />
+      </section>
+
+      {/* Proactive Insights */}
+      <section>
+        <ProactiveInsights totalEntries={data.context.totalEntries} />
       </section>
 
       {/* Goals Preview */}
