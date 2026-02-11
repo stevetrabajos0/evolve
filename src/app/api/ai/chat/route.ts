@@ -4,13 +4,18 @@ import { getAnthropicClient } from "@/lib/ai/client";
 import { assembleSelfContext } from "@/lib/ai/assembly";
 import { SELF_SYSTEM_PROMPT } from "@/lib/ai/prompts/self";
 import { MAESTRO_SYSTEM_PROMPT } from "@/lib/ai/prompts/learning";
+import {
+  TRACKER_SYSTEM_PROMPT,
+  FACILITADOR_SYSTEM_PROMPT,
+} from "@/lib/ai/prompts/goals";
 import type { AiRole } from "@/lib/ai/prompts/types";
 
 const ROLE_PROMPTS: Record<AiRole, string> = {
   espejo: SELF_SYSTEM_PROMPT,
   testigo: SELF_SYSTEM_PROMPT,
   maestro: MAESTRO_SYSTEM_PROMPT,
-  tracker: SELF_SYSTEM_PROMPT,
+  tracker: TRACKER_SYSTEM_PROMPT,
+  facilitador: FACILITADOR_SYSTEM_PROMPT,
 };
 
 export async function POST(req: NextRequest) {
@@ -32,9 +37,10 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { messages, role = "espejo" } = body as {
+  const { messages, role = "espejo", ritualContext } = body as {
     messages: { role: "user" | "assistant"; content: string }[];
     role?: AiRole;
+    ritualContext?: string;
   };
 
   if (!messages || !Array.isArray(messages) || messages.length === 0) {
@@ -45,7 +51,8 @@ export async function POST(req: NextRequest) {
   }
 
   const selfContext = await assembleSelfContext(user.id);
-  const systemPrompt = `${ROLE_PROMPTS[role]}\n\n---\n\n${selfContext}`;
+  const ritualSection = ritualContext ? `\n\n---\n\n${ritualContext}` : "";
+  const systemPrompt = `${ROLE_PROMPTS[role]}\n\n---\n\n${selfContext}${ritualSection}`;
 
   const stream = await client.messages.stream({
     model: "claude-sonnet-4-5-20250929",

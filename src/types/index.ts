@@ -122,6 +122,37 @@ export type GoalFormData = {
   signalToObserve?: string | null;
 };
 
+// ── Ritual Types ──
+
+export type RitualConversation = {
+  role: "user" | "assistant";
+  content: string;
+}[];
+
+export type WeeklyPeriodData = {
+  votesPerDeclaration: {
+    text: string;
+    votedDays: number;
+    totalDays: number;
+  }[];
+  goalMetricDeltas: {
+    name: string;
+    type: "linear" | "exponential";
+    delta: string;
+  }[];
+  seedsLaunched: number;
+  activeLeaks: string[];
+  entriesCount: number;
+};
+
+export type MonthlyPeriodData = {
+  voteConsistencyPercent: number;
+  goalMilestones: string[];
+  principlesCount: number;
+  entriesCount: number;
+  leaksOverview: { description: string; isActive: boolean }[];
+};
+
 // ── Derived Types ──
 
 export type DeclarationWithVote = Declaration & {

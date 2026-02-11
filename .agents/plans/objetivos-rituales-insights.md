@@ -11,7 +11,7 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 3
+**Current Phase:** Phase 4
 **Total Phases:** 6
 
 ---
@@ -74,28 +74,28 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 
 ---
 
-## Phase 3: Ritual AI Prompts + Data Layer 📋 PENDING
+## Phase 3: Ritual AI Prompts + Data Layer ✅ DONE
 
 **Goal:** AI prompts for tracker/facilitador roles, period data queries, ritual actions.
 
-- [ ] Task 3.1: Create `src/lib/ai/prompts/goals.ts`
+- [x] Task 3.1: Create `src/lib/ai/prompts/goals.ts`
   - `TRACKER_SYSTEM_PROMPT` — "Eres el Tracker en Evolve. Muestra progreso con datos, detecta patrones, celebra avances. Para lineales: metricas y palancas. Para exponenciales: traccion de semillas. NUNCA juzgues. Maximo 2-3 oraciones."
   - `FACILITADOR_SYSTEM_PROMPT` — "Eres el Facilitador en Evolve. Guia revision [tipo] con datos reales. Preguntas especificas basadas en evidencia. Confronta divergencia. Celebra progreso genuino. NUNCA sermonees."
   - `buildRitualContextPrompt(ritualType, periodData)` — formats period data as structured context
-- [ ] Task 3.2: Update `src/lib/ai/prompts/types.ts` — add `"facilitador"` to AiRole
-- [ ] Task 3.3: Update `src/app/api/ai/chat/route.ts`
+- [x] Task 3.2: Update `src/lib/ai/prompts/types.ts` — add `"facilitador"` to AiRole
+- [x] Task 3.3: Update `src/app/api/ai/chat/route.ts`
   - Import tracker + facilitador prompts
   - Update `ROLE_PROMPTS` map (tracker → TRACKER_SYSTEM_PROMPT, facilitador → FACILITADOR_SYSTEM_PROMPT)
   - Accept optional `ritualContext` string in request body. If provided, append after selfContext in system prompt
-- [ ] Task 3.4: Create `src/lib/data/rituals.ts`
+- [x] Task 3.4: Create `src/lib/data/rituals.ts`
   - `getWeeklyPeriodData(userId)` — last 7 days: votes per declaration (voted/total), goal metric deltas, seeds launched, active leaks
   - `getMonthlyPeriodData(userId)` — last 30 days: vote consistency %, goal milestones, principles count, entries count, leaks overview
   - `getLastRitualByType(userId, type)` — for timing triggers
-- [ ] Task 3.5: Create `src/lib/actions/rituals.ts`
+- [x] Task 3.5: Create `src/lib/actions/rituals.ts`
   - `startRitual(type: "weekly" | "monthly")` — creates ritual record, returns id
   - `saveRitualConversation(id, conversation, insights?)` — saves transcript + insights
   - `markRitualComplete(id)` — sets completed=true
-- [ ] Task 3.6: Add types to `src/types/index.ts`
+- [x] Task 3.6: Add types to `src/types/index.ts`
   - `WeeklyPeriodData`, `MonthlyPeriodData`
   - `RitualConversation = { role: "user" | "assistant"; content: string }[]`
 

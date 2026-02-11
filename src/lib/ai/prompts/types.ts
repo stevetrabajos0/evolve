@@ -1,4 +1,4 @@
-export type AiRole = "espejo" | "testigo" | "maestro" | "tracker";
+export type AiRole = "espejo" | "testigo" | "maestro" | "tracker" | "facilitador";
 
 export type AiInsightRequest = {
   userId: string;
