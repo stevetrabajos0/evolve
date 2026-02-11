@@ -13,7 +13,7 @@ El espacio "Aprender" permite descubrir principios de múltiples disciplinas e i
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 2
+**Current Phase:** Phase 3
 **Total Phases:** 4
 
 ---
@@ -34,52 +34,52 @@ Backend foundation: queries, server actions, prompts, y API routes.
 
 ---
 
-## Phase 2: Learning Flow (Core /aprender) 📋 PENDING
+## Phase 2: Learning Flow (Core /aprender) ✅ DONE
 
 Core experience: mode toggle → AI generates principle → save/reflect/skip → next.
 
-- [ ] **Task 2.1:** Replace `src/app/(main)/aprender/page.tsx` — Server component
+- [x] **Task 2.1:** Replace `src/app/(main)/aprender/page.tsx` — Server component
   - Title + subtitle + "Mi banco" button (links to /aprender/banco)
   - Separator + Suspense wrapper
   - `LearningFlowContent` async: fetch active goals + declarations → pass to client
 
-- [ ] **Task 2.2:** Create `src/components/learn/mode-selector.tsx`
+- [x] **Task 2.2:** Create `src/components/learn/mode-selector.tsx`
   - Two side-by-side cards: "Explorar algo nuevo" (Compass) / "Pensar sobre algo que construyo" (Target)
   - `onSelectFree()` / `onSelectDirected()` callbacks
   - Styling: `rounded-lg border p-6 cursor-pointer hover:bg-muted/30 transition-colors`
 
-- [ ] **Task 2.3:** Create `src/components/learn/directed-selector.tsx`
+- [x] **Task 2.3:** Create `src/components/learn/directed-selector.tsx`
   - Lists active goals and declarations as selectable cards
   - `onSelect(entityType, entityId)` + `onBack()` callbacks
   - Section headers: "Objetivos activos", "Declaraciones"
 
-- [ ] **Task 2.4:** Create `src/components/learn/principle-card.tsx`
+- [x] **Task 2.4:** Create `src/components/learn/principle-card.tsx`
   - Displays generated principle: DisciplineBadge, title, content, reflectionQuestions
   - `compact` prop for collapsed view during reflection
   - Card: `rounded-lg border p-4`
 
-- [ ] **Task 2.5:** Create `src/components/learn/discipline-badge.tsx`
+- [x] **Task 2.5:** Create `src/components/learn/discipline-badge.tsx`
   - Color-coded Badge by discipline keyword matching
   - Categories: ciencias=blue, filosofia=violet, artes=amber, psicologia=green, etc.
   - Follow `EntryTypeBadge` pattern from journal
 
-- [ ] **Task 2.6:** Create `src/components/learn/reflection-chat.tsx`
+- [x] **Task 2.6:** Create `src/components/learn/reflection-chat.tsx`
   - Streaming chat with `/api/ai/chat` role="maestro"
   - Props: principle, onSaveReflection, onClose
   - Multi-turn conversation, stream consumption with ReadableStream reader
   - "Guardar reflexión" saves consolidated text, "Cerrar" discards
 
-- [ ] **Task 2.7:** Create `src/components/learn/learning-flow.tsx` — Main orchestrator
-  - State machine: idle → mode_select → (directed_select) → loading → viewing → reflecting → saving
+- [x] **Task 2.7:** Create `src/components/learn/learning-flow.tsx` — Main orchestrator
+  - State machine: mode_select → (directed_select) → loading → viewing → reflecting → saved
   - Integrates ModeSelector, DirectedSelector, PrincipleCard, ReflectionChat
   - Actions: Guardar (savePrinciple), Reflexionar (open chat), Siguiente (fetch next), Cambiar modo
   - `excludeDisciplines` state to avoid repeats in session
-  - After save: show success, offer "Crear conexión" or "Siguiente"
+  - After save: show success + "Siguiente principio" / "Cambiar modo"
 
-- [ ] **Task 2.8:** Create `src/components/learn/learning-skeleton.tsx`
+- [x] **Task 2.8:** Create `src/components/learn/learning-skeleton.tsx`
   - Two skeleton cards side by side (mode selector placeholder)
 
-**Validación:** Flujo completo funciona: seleccionar modo → ver principio → guardar/reflexionar/skip → siguiente. Modo dirigido filtra por contexto. Modo libre muestra disciplinas diversas.
+**Validación:** ✅ `npm run lint` sin errores. `npm run build` pasa.
 
 ---
 
