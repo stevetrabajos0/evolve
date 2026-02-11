@@ -60,6 +60,44 @@ export type JournalFilters = {
   anchorsOnly?: boolean;
 };
 
+// ── Principle Types ──
+
+export type PrincipleFilters = {
+  search?: string;
+  discipline?: string;
+  mode?: Principle["mode"];
+  hasConnections?: boolean;
+};
+
+export type ConnectionWithDetails = Connection & {
+  sourceName: string;
+  targetName: string;
+};
+
+export type PrincipleWithConnections = Principle & {
+  connections: ConnectionWithDetails[];
+};
+
+export type ConnectableEntity = {
+  id: string;
+  type: "principle" | "goal" | "declaration" | "entry";
+  name: string;
+};
+
+export type ConnectableEntities = {
+  principles: ConnectableEntity[];
+  goals: ConnectableEntity[];
+  declarations: ConnectableEntity[];
+  entries: ConnectableEntity[];
+};
+
+export type GeneratedPrinciple = {
+  title: string;
+  discipline: string;
+  content: string;
+  reflectionQuestions: string[];
+};
+
 // ── Derived Types ──
 
 export type DeclarationWithVote = Declaration & {

@@ -543,7 +543,7 @@ Dos tipos de objetivos porque no todos los objetivos funcionan igual. Los ritual
 | 1 | Fundación + Infraestructura | P0 | ✅ 2026-02-10 | `.agents/archived/plans/fundacion-infraestructura.md` |
 | 2 | Self + Identidad + Motor IA básico | P0 | ✅ 2026-02-10 | `.agents/archived/plans/self-identidad-ia.md` |
 | 3 | Escritura + Journal | P0 | ✅ 2026-02-10 | `.agents/archived/plans/escritura-journal.md` |
-| 4 | Aprendizaje + Principios + Conexiones | P1 | ⏳ Pendiente | `/plan "aprendizaje-principios-conexiones"` |
+| 4 | Aprendizaje + Principios + Conexiones | P1 | 🔄 En progreso | `.agents/plans/aprendizaje-principios-conexiones.md` |
 | 5 | Objetivos + Rituales + Insights | P1 | ⏳ Pendiente | `/plan "objetivos-rituales-insights"` |
 
 **Estados:**

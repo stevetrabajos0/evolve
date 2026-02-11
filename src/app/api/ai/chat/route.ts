@@ -3,12 +3,13 @@ import { createClient } from "@/lib/supabase/server";
 import { getAnthropicClient } from "@/lib/ai/client";
 import { assembleSelfContext } from "@/lib/ai/assembly";
 import { SELF_SYSTEM_PROMPT } from "@/lib/ai/prompts/self";
+import { MAESTRO_SYSTEM_PROMPT } from "@/lib/ai/prompts/learning";
 import type { AiRole } from "@/lib/ai/prompts/types";
 
 const ROLE_PROMPTS: Record<AiRole, string> = {
   espejo: SELF_SYSTEM_PROMPT,
   testigo: SELF_SYSTEM_PROMPT,
-  maestro: SELF_SYSTEM_PROMPT,
+  maestro: MAESTRO_SYSTEM_PROMPT,
   tracker: SELF_SYSTEM_PROMPT,
 };
 
