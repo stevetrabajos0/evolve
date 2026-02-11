@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { LearningFlow } from "@/components/learn/learning-flow";
 import { LearningSkeleton } from "@/components/learn/learning-skeleton";
+import { getConnectableEntities } from "@/lib/data/principles";
 import type { ConnectableEntity } from "@/types";
 
 export default function AprenderPage() {
@@ -41,7 +42,7 @@ async function LearningFlowContent() {
 
   if (!user) return null;
 
-  const [activeGoals, activeDeclarations] = await Promise.all([
+  const [activeGoals, activeDeclarations, connectableEntities] = await Promise.all([
     db
       .select({ id: goals.id, destination: goals.destination, field: goals.field })
       .from(goals)
@@ -57,6 +58,7 @@ async function LearningFlowContent() {
         )
       )
       .orderBy(identityDeclarations.createdAt),
+    getConnectableEntities(user.id),
   ]);
 
   const directedEntities: ConnectableEntity[] = [
@@ -72,5 +74,10 @@ async function LearningFlowContent() {
     })),
   ];
 
-  return <LearningFlow directedEntities={directedEntities} />;
+  return (
+    <LearningFlow
+      directedEntities={directedEntities}
+      connectableEntities={connectableEntities}
+    />
+  );
 }

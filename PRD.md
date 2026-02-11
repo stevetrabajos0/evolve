@@ -28,10 +28,9 @@ El ciclo de la app: **aprender principios esenciales → reflexionar → constru
   - INITIAL: `.agents/initial/evolve-app.md` #3
   - Plan: `.agents/archived/plans/escritura-journal.md`
 
-### En Progreso
-- [ ] 🔄 Aprendizaje + Principios + Conexiones (P1)
+- [x] ✅ Aprendizaje + Principios + Conexiones (P1) — 2026-02-10
   - INITIAL: `.agents/initial/evolve-app.md` #4
-  - Plan: `.agents/plans/aprendizaje-principios-conexiones.md`
+  - Plan: `.agents/archived/plans/aprendizaje-principios-conexiones.md`
 
 ### Pendiente
 - [ ] Objetivos + Rituales + Insights (P1)

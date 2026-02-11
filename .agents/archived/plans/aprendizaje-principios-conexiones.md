@@ -12,8 +12,8 @@ El espacio "Aprender" permite descubrir principios de múltiples disciplinas e i
 
 ## Progress Tracking
 
-**Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 4
+**Status:** ✅ COMPLETED
+**Current Phase:** 4/4 (all done)
 **Total Phases:** 4
 
 ---
@@ -99,37 +99,37 @@ Collection view with filters, detail page with reflection editing.
 
 ---
 
-## Phase 4: Connections System 📋 PENDING
+## Phase 4: Connections System ✅ DONE
 
 Connection creation, AI suggestions, viewing connections from any entity.
 
-- [ ] **Task 4.1:** Create `src/components/connections/entity-type-badge.tsx`
+- [x] **Task 4.1:** Create `src/components/connections/entity-type-badge.tsx`
   - Color-coded badge per entity type: principle=violet, goal=blue, declaration=emerald, entry=amber
   - Spanish labels: Principio, Objetivo, Declaración, Entrada
 
-- [ ] **Task 4.2:** Create `src/components/connections/connections-list.tsx`
+- [x] **Task 4.2:** Create `src/components/connections/connections-list.tsx`
   - Reusable list of connections for any entity
   - Each: EntityTypeBadge + target name + synthesis + delete button
   - Cards: `rounded-lg border p-3`
 
-- [ ] **Task 4.3:** Create `src/components/connections/connection-creator.tsx`
+- [x] **Task 4.3:** Create `src/components/connections/connection-creator.tsx`
   - Dialog/modal for creating connections
   - Shows AI suggestions first (if provided) as clickable cards with reason
   - Manual selection: Tabs (Principios / Objetivos / Declaraciones / Entradas) with searchable lists
   - Textarea for optional synthesis
   - Calls createConnection server action
 
-- [ ] **Task 4.4:** Integrate connections in learning flow
+- [x] **Task 4.4:** Integrate connections in learning flow
   - Modify `src/components/learn/learning-flow.tsx`
   - After saving principle: fetch AI suggestions from `/api/ai/connections`
   - Show ConnectionCreator with suggestions
   - User can accept suggestion, create manual connection, or skip
 
-- [ ] **Task 4.5:** Wire connections in principle detail
+- [x] **Task 4.5:** Wire connections in principle detail
   - Modify `src/app/(main)/aprender/banco/[id]/page.tsx` — also fetch connectableEntities
   - Modify `src/components/principles/principle-detail.tsx` — use ConnectionsList + ConnectionCreator
 
-- [ ] **Task 4.6:** Update PrinciplesPreview link
+- [x] **Task 4.6:** Update PrinciplesPreview link
   - Modify `src/components/self/principles-preview.tsx`
   - "Ver todos" → `/aprender/banco` (line 43)
   - Keep "Ir a Aprender" → `/aprender` in empty state

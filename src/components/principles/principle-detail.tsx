@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Trash2, Pencil, Check, X } from "lucide-react";
+import { ArrowLeft, Trash2, Pencil, Check, X, Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/dialog";
 import { DisciplineBadge } from "@/components/learn/discipline-badge";
 import { Badge } from "@/components/ui/badge";
+import { ConnectionsList } from "@/components/connections/connections-list";
+import { ConnectionCreator } from "@/components/connections/connection-creator";
 import {
   updatePrincipleReflection,
   deletePrinciple,
@@ -22,11 +24,12 @@ import {
 } from "@/lib/actions/principles";
 import type {
   PrincipleWithConnections,
-  ConnectionWithDetails,
+  ConnectableEntities,
 } from "@/types";
 
 interface PrincipleDetailProps {
   principle: PrincipleWithConnections;
+  connectableEntities: ConnectableEntities;
 }
 
 function formatFullDate(date: Date): string {
@@ -38,30 +41,17 @@ function formatFullDate(date: Date): string {
   });
 }
 
-const ENTITY_TYPE_LABELS: Record<string, string> = {
-  principle: "Principio",
-  goal: "Objetivo",
-  declaration: "Declaración",
-  entry: "Entrada",
-};
-
-const ENTITY_TYPE_STYLES: Record<string, string> = {
-  principle:
-    "bg-violet-500/10 text-violet-600 border-violet-500/20",
-  goal: "bg-blue-500/10 text-blue-600 border-blue-500/20",
-  declaration:
-    "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-  entry: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-};
 
 export function PrincipleDetail({
   principle,
+  connectableEntities,
 }: PrincipleDetailProps) {
   const [isEditingReflection, setIsEditingReflection] = useState(false);
   const [reflectionText, setReflectionText] = useState(
     principle.reflection ?? ""
   );
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [showConnectionCreator, setShowConnectionCreator] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
@@ -195,26 +185,35 @@ export function PrincipleDetail({
             <h3 className="text-sm font-medium">
               Conexiones ({principle.connections.length})
             </h3>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowConnectionCreator(true)}
+            >
+              <Link2 className="mr-2 h-4 w-4" />
+              Agregar
+            </Button>
           </div>
-          {principle.connections.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground italic">
-              Sin conexiones aún.
-            </p>
-          ) : (
-            <div className="mt-2 space-y-2">
-              {principle.connections.map((conn) => (
-                <ConnectionCard
-                  key={conn.id}
-                  connection={conn}
-                  currentEntityId={principle.id}
-                  onDelete={() => handleDeleteConnection(conn.id)}
-                  isPending={isPending}
-                />
-              ))}
-            </div>
-          )}
+          <div className="mt-2">
+            <ConnectionsList
+              connections={principle.connections}
+              currentEntityId={principle.id}
+              onDelete={handleDeleteConnection}
+              isPending={isPending}
+            />
+          </div>
         </div>
       </div>
+
+      {/* Connection creator */}
+      <ConnectionCreator
+        sourceType="principle"
+        sourceId={principle.id}
+        entities={connectableEntities}
+        open={showConnectionCreator}
+        onOpenChange={setShowConnectionCreator}
+        onCreated={() => router.refresh()}
+      />
 
       {/* Delete dialog */}
       <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
@@ -247,48 +246,3 @@ export function PrincipleDetail({
   );
 }
 
-function ConnectionCard({
-  connection,
-  currentEntityId,
-  onDelete,
-  isPending,
-}: {
-  connection: ConnectionWithDetails;
-  currentEntityId: string;
-  onDelete: () => void;
-  isPending: boolean;
-}) {
-  const isSource = connection.sourceId === currentEntityId;
-  const otherType = isSource ? connection.targetType : connection.sourceType;
-  const otherName = isSource ? connection.targetName : connection.sourceName;
-
-  return (
-    <div className="flex items-start justify-between rounded-lg border p-3">
-      <div className="flex-1">
-        <div className="flex items-center gap-2">
-          <Badge
-            variant="default"
-            className={ENTITY_TYPE_STYLES[otherType] ?? ""}
-          >
-            {ENTITY_TYPE_LABELS[otherType] ?? otherType}
-          </Badge>
-          <span className="text-sm font-medium">{otherName}</span>
-        </div>
-        {connection.synthesis && (
-          <p className="mt-1 text-xs text-muted-foreground">
-            {connection.synthesis}
-          </p>
-        )}
-      </div>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={onDelete}
-        disabled={isPending}
-        className="ml-2 shrink-0"
-      >
-        <X className="h-4 w-4" />
-      </Button>
-    </div>
-  );
-}

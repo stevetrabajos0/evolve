@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getPrinciple } from "@/lib/data/principles";
+import { getPrinciple, getConnectableEntities } from "@/lib/data/principles";
 import { PrincipleDetail } from "@/components/principles/principle-detail";
 import { PrincipleDetailSkeleton } from "@/components/principles/banco-skeleton";
 
@@ -29,9 +29,17 @@ async function PrincipleDetailContent({ id }: { id: string }) {
 
   if (!user) return null;
 
-  const principle = await getPrinciple(user.id, id);
+  const [principle, connectableEntities] = await Promise.all([
+    getPrinciple(user.id, id),
+    getConnectableEntities(user.id),
+  ]);
 
   if (!principle) notFound();
 
-  return <PrincipleDetail principle={principle} />;
+  return (
+    <PrincipleDetail
+      principle={principle}
+      connectableEntities={connectableEntities}
+    />
+  );
 }

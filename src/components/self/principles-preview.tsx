@@ -38,7 +38,7 @@ export function PrinciplesPreview({ principles }: PrinciplesPreviewProps) {
           Principios recientes
         </h3>
         <Link
-          href="/aprender"
+          href="/aprender/banco"
           className="text-xs text-muted-foreground underline-offset-4 hover:underline"
         >
           Ver todos
