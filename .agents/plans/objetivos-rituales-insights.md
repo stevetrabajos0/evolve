@@ -11,7 +11,7 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 2
+**Current Phase:** Phase 3
 **Total Phases:** 6
 
 ---
@@ -42,30 +42,30 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 
 ---
 
-## Phase 2: Objetivos Page + Goal Components 📋 PENDING
+## Phase 2: Objetivos Page + Goal Components ✅ DONE
 
 **Goal:** Full Objetivos page with active goals, waitlist, create/complete/abandon flows.
 
-- [ ] Task 2.1: Replace stub `src/app/(main)/objetivos/page.tsx`
+- [x] Task 2.1: Replace stub `src/app/(main)/objetivos/page.tsx`
   - Async server component pattern (Suspense + Skeleton)
   - Fetch: `getAllGoalsForPage(userId)` + active declarations (for create form anchor)
   - Pass to `ObjetivosView` client component
-- [ ] Task 2.2: Create `src/components/goals/objetivos-view.tsx` (client)
+- [x] Task 2.2: Create `src/components/goals/objetivos-view.tsx` (client)
   - Sections: Active goals (max 2 cards), "Crear objetivo" button, Waitlist
   - Empty state with CTA if no goals
-- [ ] Task 2.3: Create `src/components/goals/goal-card-detail.tsx` (client)
+- [x] Task 2.3: Create `src/components/goals/goal-card-detail.tsx` (client)
   - Linear: destination, target date, lever, progress bar, "Actualizar metrica" inline
   - Exponential: field, seed description, seeds counter with "+" button, commitment, signal
   - Both: declaration anchor badge, Edit/Complete/Abandon actions
-- [ ] Task 2.4: Create `src/components/goals/create-goal-form.tsx` (client)
+- [x] Task 2.4: Create `src/components/goals/create-goal-form.tsx` (client)
   - Step 1: select type (linear/exponential) with icons
   - Step 2: type-specific fields + declaration selector dropdown
   - Submit calls `createGoal` server action
-- [ ] Task 2.5: Create `src/components/goals/waitlist-section.tsx` (client)
+- [x] Task 2.5: Create `src/components/goals/waitlist-section.tsx` (client)
   - List of waitlisted goals ordered by position
   - Up/down arrow buttons to reorder (no drag-and-drop for MVP)
   - Type icon + name + position
-- [ ] Task 2.6: Create `src/components/goals/complete-goal-dialog.tsx` + `abandon-goal-dialog.tsx`
+- [x] Task 2.6: Create `src/components/goals/complete-goal-dialog.tsx` + `abandon-goal-dialog.tsx`
   - Complete: textarea "Que aprendiste?" → calls `completeGoal`
   - Abandon: textarea "Por que abandonas?" → calls `abandonGoal`
   - Both show waitlist promotion message if applicable
