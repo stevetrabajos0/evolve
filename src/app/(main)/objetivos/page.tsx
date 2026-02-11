@@ -6,6 +6,7 @@ import { eq, and } from "drizzle-orm";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getAllGoalsForPage } from "@/lib/data/goals";
+import { getLastRitualByType, getWeeklyPeriodData, getMonthlyPeriodData } from "@/lib/data/rituals";
 import { ObjetivosView } from "@/components/goals/objetivos-view";
 
 export default function ObjetivosPage() {
@@ -31,25 +32,34 @@ async function ObjetivosContent() {
 
   if (!user) return null;
 
-  const [goalsData, declarations] = await Promise.all([
-    getAllGoalsForPage(user.id),
-    db
-      .select({ id: identityDeclarations.id, text: identityDeclarations.text })
-      .from(identityDeclarations)
-      .where(
-        and(
-          eq(identityDeclarations.userId, user.id),
-          eq(identityDeclarations.isActive, true)
+  const [goalsData, declarations, lastWeekly, lastMonthly, weeklyData, monthlyData] =
+    await Promise.all([
+      getAllGoalsForPage(user.id),
+      db
+        .select({ id: identityDeclarations.id, text: identityDeclarations.text })
+        .from(identityDeclarations)
+        .where(
+          and(
+            eq(identityDeclarations.userId, user.id),
+            eq(identityDeclarations.isActive, true)
+          )
         )
-      )
-      .orderBy(identityDeclarations.createdAt),
-  ]);
+        .orderBy(identityDeclarations.createdAt),
+      getLastRitualByType(user.id, "weekly"),
+      getLastRitualByType(user.id, "monthly"),
+      getWeeklyPeriodData(user.id),
+      getMonthlyPeriodData(user.id),
+    ]);
 
   return (
     <ObjetivosView
       activeGoals={goalsData.active}
       waitlistGoals={goalsData.waitlist}
       declarations={declarations}
+      lastWeeklyDate={lastWeekly?.date ?? null}
+      lastMonthlyDate={lastMonthly?.date ?? null}
+      weeklyPeriodData={weeklyData}
+      monthlyPeriodData={monthlyData}
     />
   );
 }

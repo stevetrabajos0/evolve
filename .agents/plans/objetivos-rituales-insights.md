@@ -11,7 +11,7 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 4
+**Current Phase:** Phase 5
 **Total Phases:** 6
 
 ---
@@ -103,15 +103,15 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 
 ---
 
-## Phase 4: Ritual Chat UI 📋 PENDING
+## Phase 4: Ritual Chat UI ✅ DONE
 
 **Goal:** Conversational ritual interface in Objetivos page.
 
-- [ ] Task 4.1: Create `src/components/rituals/period-summary.tsx`
+- [x] Task 4.1: Create `src/components/rituals/period-summary.tsx`
   - Collapsible card showing period data
   - Weekly: vote heatmap (7 days), goal progress, seeds count
   - Monthly: vote consistency %, milestones, principles/entries count
-- [ ] Task 4.2: Create `src/components/rituals/ritual-chat.tsx` (client)
+- [x] Task 4.2: Create `src/components/rituals/ritual-chat.tsx` (client)
   - Based on `src/components/learn/reflection-chat.tsx` streaming pattern
   - Props: ritualType, periodData, ritualId, onComplete, onClose
   - Auto-starts with period data summary as initial user message
@@ -119,12 +119,12 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
   - Period summary card at top (collapsible)
   - On complete: saves conversation via `saveRitualConversation` + `markRitualComplete`
   - Taller chat area than reflection chat (longer conversations)
-- [ ] Task 4.3: Create `src/components/rituals/ritual-trigger.tsx` (client)
+- [x] Task 4.3: Create `src/components/rituals/ritual-trigger.tsx` (client)
   - Card/button in Objetivos page
   - Shows "Revision semanal" if last weekly > 5 days ago (or never)
   - Shows "Revision mensual" if last monthly > 25 days ago (or never)
   - On click: opens ritual chat inline
-- [ ] Task 4.4: Integrate rituals in Objetivos page
+- [x] Task 4.4: Integrate rituals in Objetivos page
   - Modify `src/app/(main)/objetivos/page.tsx` — fetch last ritual dates + period data
   - Modify `src/components/goals/objetivos-view.tsx` — render ritual trigger section at top
 
