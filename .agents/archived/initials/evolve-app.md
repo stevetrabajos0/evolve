@@ -544,7 +544,7 @@ Dos tipos de objetivos porque no todos los objetivos funcionan igual. Los ritual
 | 2 | Self + Identidad + Motor IA básico | P0 | ✅ 2026-02-10 | `.agents/archived/plans/self-identidad-ia.md` |
 | 3 | Escritura + Journal | P0 | ✅ 2026-02-10 | `.agents/archived/plans/escritura-journal.md` |
 | 4 | Aprendizaje + Principios + Conexiones | P1 | ✅ 2026-02-10 | `.agents/archived/plans/aprendizaje-principios-conexiones.md` |
-| 5 | Objetivos + Rituales + Insights | P1 | 🔄 En progreso | `.agents/plans/objetivos-rituales-insights.md` |
+| 5 | Objetivos + Rituales + Insights | P1 | ✅ 2026-02-11 | `.agents/archived/plans/objetivos-rituales-insights.md` |
 
 **Estados:**
 - ⏳ Pendiente — Sin iniciar

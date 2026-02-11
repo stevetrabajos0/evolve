@@ -1,4 +1,4 @@
-import { Flame, Calendar, BookOpen, PenLine } from "lucide-react";
+import { Flame, CalendarCheck, CalendarDays, BookOpen, PenLine } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { UserContext } from "@/types";
 
@@ -14,10 +14,16 @@ const stats = [
     format: (v: number) => (v > 0 ? `${v} día${v !== 1 ? "s" : ""}` : "—"),
   },
   {
-    key: "lastRitualDate" as const,
-    label: "Último ritual",
-    icon: Calendar,
-    format: (v: string | null) => v ?? "Ninguno",
+    key: "lastWeeklyRitualDate" as const,
+    label: "Revisión semanal",
+    icon: CalendarCheck,
+    format: (v: string | null) => v ?? "Ninguna",
+  },
+  {
+    key: "lastMonthlyRitualDate" as const,
+    label: "Revisión mensual",
+    icon: CalendarDays,
+    format: (v: string | null) => v ?? "Ninguna",
   },
   {
     key: "totalPrinciples" as const,
@@ -35,7 +41,7 @@ const stats = [
 
 export function ContextSummary({ context }: ContextSummaryProps) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       {stats.map((stat) => (
         <Card key={stat.key} className="py-3">
           <CardContent className="flex flex-col items-center gap-1 px-3 text-center">

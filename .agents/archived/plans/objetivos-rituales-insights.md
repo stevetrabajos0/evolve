@@ -10,7 +10,7 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 
 ## Progress Tracking
 
-**Status:** 🔄 IN PROGRESS
+**Status:** ✅ COMPLETED
 **Current Phase:** Phase 6
 **Total Phases:** 6
 
@@ -158,14 +158,14 @@ This is the last feature to complete Evolve v1.0. The app has 4 spaces — Self,
 
 ---
 
-## Phase 6: Integration + Polish 📋 PENDING
+## Phase 6: Integration + Polish ✅ DONE
 
 **Goal:** Wire everything together, enhance self.md context, verify end-to-end.
 
-- [ ] Task 6.1: Modify `src/components/self/goals-preview.tsx` — make cards link to `/objetivos`, add "Ver todo" if waitlist exists
-- [ ] Task 6.2: Modify `src/lib/ai/assembly.ts` — enrich goals section (add lever, progress %, commitment period, signal to observe). Add last ritual summary line
-- [ ] Task 6.3: Extend `UserContext` in `src/types/index.ts` with `lastWeeklyRitualDate` and `lastMonthlyRitualDate`. Update `getUserContext` in `src/lib/data/self.ts` to fetch both
-- [ ] Task 6.4: Modify `src/components/self/context-summary.tsx` — show last weekly/monthly ritual dates
+- [x] Task 6.1: Modify `src/components/self/goals-preview.tsx` — make cards link to `/objetivos`, add "Ver todo" if waitlist exists
+- [x] Task 6.2: Modify `src/lib/ai/assembly.ts` — enrich goals section (add lever, progress %, commitment period, signal to observe). Add last ritual summary line
+- [x] Task 6.3: Extend `UserContext` in `src/types/index.ts` with `lastWeeklyRitualDate` and `lastMonthlyRitualDate`. Update `getUserContext` in `src/lib/data/self.ts` to fetch both
+- [x] Task 6.4: Modify `src/components/self/context-summary.tsx` — show last weekly/monthly ritual dates
 
 **Validation (end-to-end):**
 ```bash

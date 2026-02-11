@@ -5,9 +5,10 @@ import type { Goal } from "@/types";
 
 interface GoalsPreviewProps {
   goals: Goal[];
+  hasWaitlist: boolean;
 }
 
-export function GoalsPreview({ goals }: GoalsPreviewProps) {
+export function GoalsPreview({ goals, hasWaitlist }: GoalsPreviewProps) {
   if (goals.length === 0) {
     return (
       <div>
@@ -36,14 +37,26 @@ export function GoalsPreview({ goals }: GoalsPreviewProps) {
         Objetivos activos
       </h3>
       <div className="space-y-3">
-        {goals.map((goal) =>
-          goal.type === "linear" ? (
-            <LinearGoalCard key={goal.id} goal={goal} />
-          ) : (
-            <ExponentialGoalCard key={goal.id} goal={goal} />
-          )
-        )}
+        {goals.map((goal) => (
+          <Link key={goal.id} href="/objetivos" className="block">
+            {goal.type === "linear" ? (
+              <LinearGoalCard goal={goal} />
+            ) : (
+              <ExponentialGoalCard goal={goal} />
+            )}
+          </Link>
+        ))}
       </div>
+      {hasWaitlist && (
+        <div className="mt-2 text-center">
+          <Link
+            href="/objetivos"
+            className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+          >
+            Ver todo (hay objetivos en cola)
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

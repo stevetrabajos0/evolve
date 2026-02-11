@@ -112,7 +112,7 @@ export function SelfPortrait({ data }: SelfPortraitProps) {
 
       {/* Goals Preview */}
       <section>
-        <GoalsPreview goals={data.goals} />
+        <GoalsPreview goals={data.goals} hasWaitlist={data.hasWaitlist} />
       </section>
 
       {/* Principles Preview */}

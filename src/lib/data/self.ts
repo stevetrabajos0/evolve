@@ -12,7 +12,7 @@ import {
   rituals,
   journalEntries,
 } from "@/db/schema";
-import { eq, and, desc, count, sql } from "drizzle-orm";
+import { eq, and, desc, gt, count, sql } from "drizzle-orm";
 import type {
   User,
   DeclarationWithVote,
@@ -190,11 +190,37 @@ export async function getUserContext(userId: string): Promise<UserContext> {
     }
   }
 
-  // Last ritual
+  // Last ritual (overall + per type)
   const lastRitual = await db
     .select({ date: rituals.date })
     .from(rituals)
     .where(and(eq(rituals.userId, userId), eq(rituals.completed, true)))
+    .orderBy(desc(rituals.date))
+    .limit(1);
+
+  const lastWeeklyRitual = await db
+    .select({ date: rituals.date })
+    .from(rituals)
+    .where(
+      and(
+        eq(rituals.userId, userId),
+        eq(rituals.type, "weekly"),
+        eq(rituals.completed, true)
+      )
+    )
+    .orderBy(desc(rituals.date))
+    .limit(1);
+
+  const lastMonthlyRitual = await db
+    .select({ date: rituals.date })
+    .from(rituals)
+    .where(
+      and(
+        eq(rituals.userId, userId),
+        eq(rituals.type, "monthly"),
+        eq(rituals.completed, true)
+      )
+    )
     .orderBy(desc(rituals.date))
     .limit(1);
 
@@ -213,6 +239,8 @@ export async function getUserContext(userId: string): Promise<UserContext> {
   return {
     voteStreak,
     lastRitualDate: lastRitual[0]?.date ?? null,
+    lastWeeklyRitualDate: lastWeeklyRitual[0]?.date ?? null,
+    lastMonthlyRitualDate: lastMonthlyRitual[0]?.date ?? null,
     totalPrinciples: principleCount.count,
     totalEntries: entryCount.count,
   };
@@ -225,13 +253,23 @@ export async function getSelfPortraitData(
   const user = await getUserProfile(userId);
   if (!user) return null;
 
-  const [declarations, activeGoals, recentPrinciples, activeLeaks, context] =
+  const [declarations, activeGoals, recentPrinciples, activeLeaks, context, waitlistGoals] =
     await Promise.all([
       getActiveDeclarationsWithVotes(userId, todayDate),
       getActiveGoals(userId),
       getRecentPrinciples(userId),
       getActiveLeaks(userId),
       getUserContext(userId),
+      db
+        .select({ count: count() })
+        .from(goals)
+        .where(
+          and(
+            eq(goals.userId, userId),
+            eq(goals.isActive, true),
+            gt(goals.position, 0)
+          )
+        ),
     ]);
 
   const nuclearDeclaration =
@@ -242,6 +280,7 @@ export async function getSelfPortraitData(
     declarations,
     nuclearDeclaration,
     goals: activeGoals,
+    hasWaitlist: waitlistGoals[0].count > 0,
     recentPrinciples,
     leaks: activeLeaks,
     context,

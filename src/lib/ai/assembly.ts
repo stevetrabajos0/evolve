@@ -80,9 +80,15 @@ export async function assembleSelfContext(userId: string): Promise<string> {
     const goalLines: string[] = ["## Objetivos activos"];
     activeGoals.forEach((g) => {
       if (g.type === "linear") {
-        goalLines.push(`- Linear: ${g.destination} (meta: ${g.targetDate ?? "sin fecha"})`);
+        const progress = g.currentMetric && g.targetMetric
+          ? ` | progreso: ${g.currentMetric} → ${g.targetMetric}`
+          : "";
+        const lever = g.mainLever ? ` | palanca: ${g.mainLever}` : "";
+        goalLines.push(`- Linear: ${g.destination} (meta: ${g.targetDate ?? "sin fecha"}${progress}${lever})`);
       } else {
-        goalLines.push(`- Exponencial: ${g.field} (${g.seedsLaunched} semillas lanzadas)`);
+        const commitment = g.commitmentPeriod ? ` | compromiso: ${g.commitmentPeriod}` : "";
+        const signal = g.signalToObserve ? ` | señal: ${g.signalToObserve}` : "";
+        goalLines.push(`- Exponencial: ${g.field} (${g.seedsLaunched} semillas${commitment}${signal})`);
       }
     });
     sections.push(goalLines.join("\n"));
@@ -109,7 +115,8 @@ export async function assembleSelfContext(userId: string): Promise<string> {
   // Context summary
   const contextLines: string[] = ["## Contexto"];
   contextLines.push(`Racha de votos: ${context.voteStreak} días`);
-  contextLines.push(`Último ritual: ${context.lastRitualDate ?? "ninguno"}`);
+  contextLines.push(`Última revisión semanal: ${context.lastWeeklyRitualDate ?? "ninguna"}`);
+  contextLines.push(`Última revisión mensual: ${context.lastMonthlyRitualDate ?? "ninguna"}`);
   contextLines.push(`Principios totales: ${context.totalPrinciples}`);
   contextLines.push(`Entradas de journal: ${context.totalEntries}`);
   sections.push(contextLines.join("\n"));

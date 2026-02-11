@@ -172,6 +172,7 @@ export type SelfPortraitData = {
   declarations: DeclarationWithVote[];
   nuclearDeclaration: DeclarationWithVote | null;
   goals: Goal[];
+  hasWaitlist: boolean;
   recentPrinciples: (Principle & { connectionCount: number })[];
   leaks: Leak[];
   context: UserContext;
@@ -180,6 +181,8 @@ export type SelfPortraitData = {
 export type UserContext = {
   voteStreak: number;
   lastRitualDate: string | null;
+  lastWeeklyRitualDate: string | null;
+  lastMonthlyRitualDate: string | null;
   totalPrinciples: number;
   totalEntries: number;
 };
