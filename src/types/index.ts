@@ -98,6 +98,30 @@ export type GeneratedPrinciple = {
   reflectionQuestions: string[];
 };
 
+// ── Goal Types ──
+
+export type GoalWithDeclaration = Goal & {
+  declarationText: string | null;
+};
+
+export type GoalFormData = {
+  type: Goal["type"];
+  declarationId?: string | null;
+  // Linear fields
+  destination?: string | null;
+  targetDate?: string | null;
+  mainLever?: string | null;
+  currentMetric?: string | null;
+  targetMetric?: string | null;
+  // Exponential fields
+  field?: string | null;
+  seedDescription?: string | null;
+  volumeTarget?: number | null;
+  commitmentPeriod?: string | null;
+  commitmentStart?: string | null;
+  signalToObserve?: string | null;
+};
+
 // ── Derived Types ──
 
 export type DeclarationWithVote = Declaration & {
