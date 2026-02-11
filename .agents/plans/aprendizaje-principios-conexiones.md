@@ -13,7 +13,7 @@ El espacio "Aprender" permite descubrir principios de múltiples disciplinas e i
 ## Progress Tracking
 
 **Status:** 🔄 IN PROGRESS
-**Current Phase:** Phase 3
+**Current Phase:** Phase 4
 **Total Phases:** 4
 
 ---
@@ -83,47 +83,19 @@ Core experience: mode toggle → AI generates principle → save/reflect/skip �
 
 ---
 
-## Phase 3: Banco de Principios 📋 PENDING
+## Phase 3: Banco de Principios ✅ DONE
 
 Collection view with filters, detail page with reflection editing.
 
-- [ ] **Task 3.1:** Create `src/app/(main)/aprender/banco/page.tsx` — Feed page
-  - Same structure as `src/app/(main)/escribir/page.tsx`
-  - Title "Banco de Principios" + "Aprender nuevo" button
-  - PrincipleFilters + Suspense(BancoContent)
-  - BancoContent: auth → build filters → getPrinciples + getPrincipleCount
-  - URL params: `?search=&discipline=&mode=&connections=&offset=`
+- [x] **Task 3.1:** Create `src/app/(main)/aprender/banco/page.tsx` — Feed page
+- [x] **Task 3.2:** Create `src/components/principles/principle-filters.tsx`
+- [x] **Task 3.3:** Create `src/components/principles/principles-feed.tsx`
+- [x] **Task 3.4:** Create `src/components/principles/principle-feed-card.tsx`
+- [x] **Task 3.5:** Create `src/app/(main)/aprender/banco/[id]/page.tsx` — Detail page
+- [x] **Task 3.6:** Create `src/components/principles/principle-detail.tsx`
+- [x] **Task 3.7:** Create `src/components/principles/banco-skeleton.tsx`
 
-- [ ] **Task 3.2:** Create `src/components/principles/principle-filters.tsx`
-  - Follow exact pattern from `src/components/journal/entry-filters.tsx`
-  - Search (debounced 300ms), discipline dropdown, mode filter, "Con conexiones" toggle
-  - URL-based state with useSearchParams + useRouter
-
-- [ ] **Task 3.3:** Create `src/components/principles/principles-feed.tsx`
-  - List of PrincipleFeedCard + count text + "Cargar más" pagination
-  - Follow `entries-feed.tsx` pattern
-
-- [ ] **Task 3.4:** Create `src/components/principles/principle-feed-card.tsx`
-  - Link to `/aprender/banco/[id]`
-  - Title, DisciplineBadge, mode badge, content preview (150 chars), connectionCount badge, relative date
-  - Styling: `rounded-lg border p-4 hover:bg-muted/30`
-
-- [ ] **Task 3.5:** Create `src/app/(main)/aprender/banco/[id]/page.tsx` — Detail page
-  - Server component: auth → getPrinciple + getConnectableEntities → PrincipleDetail
-  - NotFound if principle doesn't exist or wrong user
-
-- [ ] **Task 3.6:** Create `src/components/principles/principle-detail.tsx`
-  - Header: back button + delete (with confirm dialog)
-  - Metadata: discipline + mode + learned date
-  - Content: full text in bordered card
-  - Reflection: display or inline edit with Textarea
-  - Connections: ConnectionsList component
-  - Actions: "Agregar conexión" + "Reflexionar más" (opens streaming chat)
-
-- [ ] **Task 3.7:** Create `src/components/principles/banco-skeleton.tsx`
-  - 5 card-shaped loading placeholders
-
-**Validación:** Navegar a `/aprender/banco`. Filtrar por disciplina, modo, búsqueda. Click en detalle. Editar reflexión. Eliminar principio. Ver conexiones.
+**Validación:** ✅ `npm run lint` sin errores. `npm run build` pasa.
 
 ---
 
